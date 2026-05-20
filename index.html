@@ -1,0 +1,3213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Career OS - Student UI</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-soft: #f7f9fa;
+      --ink: #202124;
+      --muted: #6f7378;
+      --line: #e1e5e8;
+      --primary: #00854a;
+      --primary-dark: #005f35;
+      --accent: #00c775;
+      --amber: #b87900;
+      --green: #00854a;
+      --blue: #0b4668;
+      --navy: #111111;
+      --cream: #f7f9fa;
+      --shadow: 0 18px 44px rgba(32, 33, 36, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 264px minmax(0, 1fr);
+    }
+
+    .sidebar {
+      background: #0b0f14;
+      color: #ffffff;
+      padding: 22px 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 3px solid #00c775;
+      display: grid;
+      place-items: center;
+      color: #000000;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 17px;
+      line-height: 1.1;
+    }
+
+    .brand span {
+      display: block;
+      margin-top: 4px;
+      color: #c9d2de;
+      font-size: 12px;
+    }
+
+    .student-chip {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .student-chip .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #00c775;
+      color: #000000;
+      display: inline-grid;
+      place-items: center;
+      font-weight: 800;
+      margin-right: 10px;
+      vertical-align: middle;
+    }
+
+    .student-chip strong {
+      font-size: 14px;
+      vertical-align: middle;
+    }
+
+    .student-chip p {
+      margin: 12px 0 0;
+      color: #c9d2de;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .nav-title {
+      color: #b8c5d4;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      margin: 22px 10px 8px;
+      text-transform: uppercase;
+    }
+
+    .nav {
+      display: grid;
+      gap: 4px;
+    }
+
+    .nav button {
+      width: 100%;
+      min-height: 42px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: #d7e0e8;
+      display: grid;
+      grid-template-columns: 26px 1fr auto;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .nav button:hover,
+    .nav button.active {
+      background: rgba(0, 199, 117, 0.16);
+      color: #ffffff;
+    }
+
+    .nav .icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .nav small {
+      color: #c9d2de;
+      font-size: 11px;
+    }
+
+    .main {
+      min-width: 0;
+      display: grid;
+      grid-template-rows: auto 1fr;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      min-height: 74px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      padding: 14px 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .topbar h1 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    .topbar p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      min-height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      padding: 0 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: #aab7c3;
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn.ghost {
+      background: transparent;
+    }
+
+    .content {
+      padding: 28px;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid.two {
+      grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+    }
+
+    .grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      padding: 18px;
+      min-width: 0;
+    }
+
+    .section.flush {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .section-head h2,
+    .section h2 {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    .section-head p,
+    .section > p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .kpi {
+      min-height: 112px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      background: var(--cream);
+      display: grid;
+      align-content: space-between;
+      gap: 10px;
+    }
+
+    .kpi span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .kpi strong {
+      font-size: 26px;
+      letter-spacing: 0;
+    }
+
+    .kpi em {
+      color: var(--green);
+      font-size: 12px;
+      font-style: normal;
+      font-weight: 700;
+    }
+
+    .meter {
+      height: 9px;
+      border-radius: 999px;
+      background: #eee7d7;
+      overflow: hidden;
+    }
+
+    .meter i {
+      height: 100%;
+      display: block;
+      border-radius: inherit;
+      background: var(--primary);
+    }
+
+    .meter.warn i {
+      background: var(--amber);
+    }
+
+    .meter.hot i {
+      background: var(--accent);
+    }
+
+    .readiness-hero {
+      display: grid;
+      grid-template-columns: 172px minmax(0, 1fr);
+      gap: 22px;
+      align-items: center;
+    }
+
+    .score-ring {
+      --score: 62;
+      width: 164px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 50%, var(--surface) 0 56%, transparent 57%),
+        conic-gradient(var(--primary) calc(var(--score) * 1%), #e3e9ef 0);
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .score-ring span {
+      font-size: 40px;
+      font-weight: 850;
+      letter-spacing: 0;
+    }
+
+    .score-ring small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .action-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .action {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 13px;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      background: #ffffff;
+    }
+
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: #e8fff3;
+      color: var(--primary-dark);
+      font-weight: 850;
+      font-size: 13px;
+    }
+
+    .action strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .action span {
+      color: var(--muted);
+      display: block;
+      margin-top: 3px;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .pill {
+      border-radius: 999px;
+      background: #f1f5f3;
+      color: var(--muted);
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .pill.good {
+      color: var(--green);
+      background: #eaf6ef;
+    }
+
+    .pill.warn {
+      color: var(--amber);
+      background: #e8fff3;
+    }
+
+    .pill.hot {
+      color: var(--accent);
+      background: #fff0e8;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(120px, 1fr));
+      gap: 10px;
+      overflow: auto;
+      padding-bottom: 4px;
+    }
+
+    .stage {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--cream);
+      padding: 12px;
+      min-height: 132px;
+      display: grid;
+      align-content: start;
+      gap: 8px;
+    }
+
+    .stage strong {
+      font-size: 13px;
+      line-height: 1.25;
+    }
+
+    .stage span {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .stage.current {
+      border-color: rgba(0, 199, 117, 0.55);
+      box-shadow: inset 0 0 0 1px rgba(0, 199, 117, 0.18);
+      background: #e8fff3;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    .profile-photo {
+      min-height: 260px;
+      border-radius: 8px;
+      background:
+        linear-gradient(180deg, rgba(0, 199, 117, 0.12), rgba(0, 133, 74, 0.08)),
+        #f7f9fa;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+    }
+
+    .profile-photo div {
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      background: #f3c16c;
+      display: grid;
+      place-items: center;
+      font-size: 42px;
+      font-weight: 850;
+      color: #1f2a35;
+      border: 8px solid #ffffff;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      display: grid;
+      gap: 6px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      min-height: 40px;
+      padding: 9px 11px;
+      color: var(--ink);
+      background: #ffffff;
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .form-section-title {
+      grid-column: 1 / -1;
+      margin: 8px 0 0;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 850;
+      letter-spacing: 0;
+    }
+
+    .check-grid {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .choice-card {
+      min-height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--cream);
+      padding: 9px 10px;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      cursor: pointer;
+    }
+
+    .choice-card input {
+      width: 16px;
+      min-height: 16px;
+      margin: 1px 0 0;
+      flex: 0 0 auto;
+    }
+
+    .range-field input {
+      padding: 0;
+    }
+
+    .range-scale {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .evidence-list,
+    .job-list,
+    .resume-panel,
+    .coach-grid,
+    .assessment-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .evidence,
+    .job,
+    .resume-item,
+    .coach,
+    .assessment {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 14px;
+    }
+
+    .evidence {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .evidence h3,
+    .job h3,
+    .resume-item h3,
+    .coach h3,
+    .assessment h3 {
+      margin: 0;
+      font-size: 15px;
+      letter-spacing: 0;
+    }
+
+    .evidence p,
+    .job p,
+    .resume-item p,
+    .coach p,
+    .assessment p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .skill-bars {
+      display: grid;
+      gap: 12px;
+    }
+
+    .skill {
+      display: grid;
+      gap: 6px;
+    }
+
+    .skill > div {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .table th,
+    .table td {
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      padding: 12px 14px;
+      vertical-align: middle;
+    }
+
+    .table th {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: #f7f9fa;
+    }
+
+    .table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .tabbar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .tabbar button {
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .tabbar button.active {
+      background: #e8fff3;
+      color: var(--primary-dark);
+      border-color: rgba(0, 199, 117, 0.35);
+    }
+
+    .profile-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .profile-tabs button {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--muted);
+      padding: 9px 13px;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .profile-tabs button.active {
+      background: #e8fff3;
+      color: var(--primary-dark);
+      border-color: rgba(0, 199, 117, 0.35);
+    }
+
+    .profile-tab-panel {
+      display: none;
+    }
+
+    .profile-tab-panel.active {
+      display: block;
+    }
+
+    .intake-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .intake-main {
+      display: grid;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .student-profile-hero {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .student-profile-hero .avatar-large {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: #00c775;
+      color: #000000;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      font-weight: 850;
+      border: 5px solid #e8fff3;
+    }
+
+    .student-profile-hero h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .student-profile-hero p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .mini-stat {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--cream);
+      padding: 9px 10px;
+      min-height: 58px;
+    }
+
+    .mini-stat strong {
+      display: block;
+      font-size: 16px;
+    }
+
+    .mini-stat span {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .intake-section .section-head {
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .form-grid.three-col {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .field-wide {
+      grid-column: 1 / -1;
+    }
+
+    .intake-summary-col {
+      display: grid;
+      gap: 18px;
+      position: sticky;
+      top: 96px;
+    }
+
+    .summary-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .summary-item {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .summary-item:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .summary-item .step-num {
+      width: 34px;
+      height: 34px;
+    }
+
+    .summary-item strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .summary-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+      margin-top: 3px;
+    }
+
+    .assessment-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .benchmark-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .benchmark-card,
+    .question-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+      align-content: start;
+    }
+
+    .benchmark-card h3,
+    .question-card h3 {
+      margin: 0;
+      font-size: 15px;
+      letter-spacing: 0;
+    }
+
+    .benchmark-card p,
+    .question-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .benchmark-meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .question-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .score-scale {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .score-band {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+      background: var(--cream);
+      min-height: 82px;
+    }
+
+    .score-band strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .score-band span {
+      color: var(--muted);
+      display: block;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .assessment-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      background: rgba(16, 25, 35, 0.64);
+      padding: 24px;
+      display: grid;
+      place-items: center;
+    }
+
+    .assessment-modal[hidden] {
+      display: none;
+    }
+
+    .assessment-runner {
+      width: min(980px, 100%);
+      max-height: calc(100vh - 48px);
+      overflow: auto;
+      border: 1px solid rgba(0, 199, 117, 0.32);
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 18px;
+      display: grid;
+      gap: 16px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.24);
+    }
+
+    .benchmark-result[hidden] {
+      display: none;
+    }
+
+    .assessment-stepper {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .assessment-stepper button {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--muted);
+      min-height: 52px;
+      padding: 8px 10px;
+      text-align: left;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .assessment-stepper button span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      margin-top: 3px;
+    }
+
+    .assessment-stepper button.active {
+      background: #e8fff3;
+      color: var(--primary-dark);
+      border-color: rgba(0, 199, 117, 0.35);
+    }
+
+    .assessment-stepper button.complete {
+      border-color: rgba(31, 138, 89, 0.35);
+      color: var(--green);
+    }
+
+    .assessment-section {
+      display: grid;
+      gap: 12px;
+    }
+
+    .assessment-section[hidden] {
+      display: none;
+    }
+
+    .assessment-section h3 {
+      margin: 0;
+      font-size: 16px;
+      letter-spacing: 0;
+    }
+
+    .assessment-section > p {
+      margin: -6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .benchmark-question {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .benchmark-question legend {
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.35;
+      padding: 0;
+    }
+
+    .option-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .option-list label {
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 650;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 9px 10px;
+      background: var(--cream);
+      cursor: pointer;
+    }
+
+    .option-list input {
+      width: 16px;
+      min-height: 16px;
+      margin: 2px 0 0;
+      flex: 0 0 auto;
+    }
+
+    .benchmark-result {
+      border: 1px solid rgba(0, 199, 117, 0.32);
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 18px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .result-hero {
+      display: grid;
+      grid-template-columns: 148px minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+    }
+
+    .result-hero .score-ring {
+      width: 138px;
+    }
+
+    .result-copy h3 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .result-copy p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .result-bars {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .result-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .result-card strong {
+      font-size: 13px;
+      line-height: 1.3;
+    }
+
+    .result-card span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .assessment {
+      min-height: 172px;
+      display: grid;
+      align-content: space-between;
+      gap: 14px;
+    }
+
+    .assessment .meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .coach-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .coach {
+      display: grid;
+      grid-template-columns: 54px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+    }
+
+    .coach-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 850;
+      background: #e8fff3;
+      color: var(--primary-dark);
+    }
+
+    .slot-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .slot-row button {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 7px 9px;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 12px;
+    }
+
+    .slot-row button.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .resume-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(360px, 1.08fr);
+      gap: 18px;
+    }
+
+    .resume-preview {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 22px;
+      min-height: 520px;
+    }
+
+    .resume-preview h2 {
+      font-size: 23px;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .resume-preview h3 {
+      margin: 20px 0 8px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .resume-preview p,
+    .resume-preview li {
+      color: #374151;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .resume-preview ul {
+      padding-left: 18px;
+      margin: 8px 0;
+    }
+
+    .job {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 110px;
+      gap: 12px;
+    }
+
+    .match {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at center, #ffffff 0 58%, transparent 59%),
+        conic-gradient(var(--green) var(--match), #e4eaf0 0);
+      display: grid;
+      place-items: center;
+      justify-self: end;
+      font-weight: 850;
+    }
+
+    .why-match {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .architecture-flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .architecture-node {
+      min-height: 132px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--cream);
+      padding: 13px;
+      display: grid;
+      align-content: start;
+      gap: 8px;
+    }
+
+    .architecture-node strong {
+      font-size: 14px;
+      line-height: 1.25;
+    }
+
+    .architecture-node span {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .architecture-node.core {
+      background: #e8fff3;
+      border-color: rgba(0, 199, 117, 0.35);
+    }
+
+    .layer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .layer-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+      align-content: start;
+    }
+
+    .layer-card h3 {
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .layer-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .decision-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .why-match span {
+      background: #f7f9fa;
+      border-radius: 8px;
+      padding: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      max-width: 340px;
+      background: var(--navy);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 13px 15px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: 0.22s ease;
+      z-index: 20;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1120px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+        height: auto;
+      }
+
+      .nav {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .grid.two,
+      .resume-shell,
+      .profile-grid,
+      .intake-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .intake-summary-col {
+        position: static;
+      }
+
+      .assessment-grid,
+      .grid.three,
+      .coach-grid,
+      .benchmark-grid,
+      .score-scale,
+      .result-bars,
+      .architecture-flow,
+      .layer-grid,
+      .decision-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .content,
+      .topbar {
+        padding: 18px;
+      }
+
+      .topbar {
+        grid-template-columns: 1fr;
+      }
+
+      .top-actions {
+        justify-content: stretch;
+      }
+
+      .top-actions .btn {
+        flex: 1 1 auto;
+      }
+
+      .nav,
+      .kpi-row,
+      .assessment-grid,
+      .grid.three,
+      .coach-grid,
+      .benchmark-grid,
+      .question-grid,
+      .score-scale,
+      .result-hero,
+      .result-bars,
+      .assessment-stepper,
+      .student-profile-hero,
+      .mini-stats,
+      .form-grid,
+      .form-grid.three-col,
+      .check-grid,
+      .architecture-flow,
+      .layer-grid,
+      .decision-grid,
+      .why-match {
+        grid-template-columns: 1fr;
+      }
+
+      .readiness-hero,
+      .job {
+        grid-template-columns: 1fr;
+      }
+
+      .match {
+        justify-self: start;
+      }
+
+      .action {
+        grid-template-columns: auto minmax(0, 1fr);
+      }
+
+      .action .pill {
+        grid-column: 2;
+        justify-self: start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">OS</div>
+        <div>
+          <strong>Career OS</strong>
+          <span>Student workspace</span>
+        </div>
+      </div>
+
+      <div class="student-chip">
+        <span class="avatar">PS</span>
+        <strong>Priya Sharma</strong>
+        <p>MBA Semester 3<br>Target role: Business Analyst<br>Location: Hybrid, Pune or Bengaluru</p>
+      </div>
+
+      <div class="nav-title">Career Journey</div>
+      <nav class="nav" aria-label="Student module navigation">
+        <button class="active" data-panel="overview"><span class="icon">01</span><span>Overview</span><small>62%</small></button>
+        <button data-panel="profile"><span class="icon">02</span><span>Profile</span><small>Intake</small></button>
+        <button data-panel="portfolio"><span class="icon">03</span><span>Portfolio</span><small>Evidence</small></button>
+        <button data-panel="diagnostics"><span class="icon">04</span><span>Diagnostics</span><small>Gaps</small></button>
+        <button data-panel="practice"><span class="icon">05</span><span>Practice</span><small>Hub</small></button>
+        <button data-panel="coaching"><span class="icon">06</span><span>Coaching</span><small>AI + Human</small></button>
+        <button data-panel="resume"><span class="icon">07</span><span>Resume</span><small>JD ready</small></button>
+        <button data-panel="jobs"><span class="icon">08</span><span>Jobs</span><small>Tracker</small></button>
+        <button data-panel="architecture"><span class="icon">09</span><span>Architecture</span><small>Blueprint</small></button>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">Student Career Dashboard</h1>
+          <p id="page-subtitle">LMS progress, portfolio evidence, readiness, coaching, resume and matched jobs in one student journey.</p>
+        </div>
+        <div class="top-actions">
+          <button class="btn ghost" data-action="share-profile">Share Profile</button>
+          <button class="btn" data-panel-link="resume">Resume Builder</button>
+          <button class="btn primary" data-panel-link="jobs">View Matches</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="panel active" id="overview" data-title="Student Career Dashboard" data-subtitle="LMS progress, portfolio evidence, readiness, coaching, resume and matched jobs in one student journey.">
+          <div class="grid">
+            <div class="section">
+              <div class="section-head">
+                <div>
+                  <h2>Career Journey</h2>
+                  <p>Every completed activity strengthens the profile and refreshes the next recommendation.</p>
+                </div>
+                <span class="pill good">Course end phase</span>
+              </div>
+              <div class="timeline">
+                <div class="stage"><span>01</span><strong>Career Intake</strong><span>Goals, preferred roles, salary, work mode and constraints.</span></div>
+                <div class="stage"><span>02</span><strong>Portfolio</strong><span>Course projects, assignments, certificates and work samples.</span></div>
+                <div class="stage current"><span>03</span><strong>Diagnose</strong><span>Readiness score, strengths, weak areas and intervention signals.</span></div>
+                <div class="stage"><span>04</span><strong>Practice</strong><span>Aptitude, domain, cases, communication and job simulations.</span></div>
+                <div class="stage"><span>05</span><strong>Coach</strong><span>AI mock interviews and human interview readiness coaching.</span></div>
+                <div class="stage"><span>06</span><strong>Resume</strong><span>Job-specific resume, ATS score and evidence-backed bullets.</span></div>
+                <div class="stage"><span>07</span><strong>Apply</strong><span>Explainable job matches, tracker and application feedback loop.</span></div>
+              </div>
+            </div>
+
+            <div class="kpi-row">
+              <div class="kpi"><span>Course completion</span><strong>84%</strong><div class="meter"><i style="width: 84%"></i></div><em>Strong learning signal</em></div>
+              <div class="kpi"><span>Project evidence</span><strong>72%</strong><div class="meter"><i style="width: 72%"></i></div><em>3 verified projects</em></div>
+              <div class="kpi"><span>Assessment readiness</span><strong>61%</strong><div class="meter warn"><i style="width: 61%"></i></div><em>SQL needs work</em></div>
+              <div class="kpi"><span>Interview readiness</span><strong>48%</strong><div class="meter hot"><i style="width: 48%"></i></div><em>2 mocks pending</em></div>
+            </div>
+
+            <div class="grid two">
+              <div class="section">
+                <div class="section-head">
+                  <div>
+                    <h2>Role Readiness</h2>
+                    <p>Target: Business Analyst. Score combines LMS evidence, assessments, resume strength and interview practice.</p>
+                  </div>
+                  <span class="pill warn">Needs focused prep</span>
+                </div>
+                <div class="readiness-hero">
+                  <div class="score-ring" style="--score: 62"><div><span>62</span><small>out of 100</small></div></div>
+                  <div class="skill-bars">
+                    <div class="skill"><div><span>Business cases</span><span>78</span></div><div class="meter"><i style="width: 78%"></i></div></div>
+                    <div class="skill"><div><span>Presentations</span><span>74</span></div><div class="meter"><i style="width: 74%"></i></div></div>
+                    <div class="skill"><div><span>Excel basics</span><span>70</span></div><div class="meter"><i style="width: 70%"></i></div></div>
+                    <div class="skill"><div><span>SQL for analysis</span><span>45</span></div><div class="meter hot"><i style="width: 45%"></i></div></div>
+                    <div class="skill"><div><span>Dashboarding</span><span>52</span></div><div class="meter warn"><i style="width: 52%"></i></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="section">
+                <div class="section-head">
+                  <div>
+                    <h2>Recommended Next Actions</h2>
+                    <p>Actions are generated from weak areas, target role and application goals.</p>
+                  </div>
+                </div>
+                <div class="action-list">
+                  <div class="action"><span class="step-num">1</span><div><strong>Complete SQL micro-course</strong><span>Retake the assessment and target 70+ for analyst roles.</span></div><span class="pill hot">Priority</span></div>
+                  <div class="action"><span class="step-num">2</span><div><strong>Add sales dashboard project</strong><span>Convert the LMS analytics assignment into recruiter proof.</span></div><span class="pill warn">Evidence</span></div>
+                  <div class="action"><span class="step-num">3</span><div><strong>Do two mock interviews</strong><span>Use MBA project and internship examples for behavioral stories.</span></div><span class="pill">Coaching</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="profile" data-title="Career Intake & Benchmark Assessment" data-subtitle="The student declares goals, then completes an initial benchmark that validates academic, aptitude, behavioral and career readiness.">
+          <div class="profile-tabs" role="tablist" aria-label="Profile intake tabs">
+            <button class="active" type="button" data-profile-tab="profile-details">Profile Details</button>
+            <button type="button" data-profile-tab="profile-benchmark">Benchmark</button>
+            <button type="button" data-profile-tab="profile-analysis">Analysis</button>
+            <button type="button" data-profile-tab="profile-levels">Score Bands</button>
+          </div>
+
+          <div class="profile-tab-panel active" id="profile-details">
+            <div class="intake-layout">
+              <div class="intake-main">
+                <div class="section student-profile-hero">
+                  <div class="avatar-large">PS</div>
+                  <div>
+                    <h2>Priya Sharma</h2>
+                    <p>MBA Semester 3. Set your career direction, job expectations, skills, constraints and support needs so Career OS can personalize your preparation.</p>
+                    <div class="mini-stats">
+                      <div class="mini-stat"><strong>92%</strong><span>Profile complete</span></div>
+                      <div class="mini-stat"><strong>6-8 LPA</strong><span>Expected salary</span></div>
+                      <div class="mini-stat"><strong>Hybrid</strong><span>Preferred mode</span></div>
+                    </div>
+                  </div>
+                  <div class="top-actions">
+                    <button class="btn primary" data-action="save-profile">Save Profile</button>
+                  </div>
+                </div>
+
+                <div class="section intake-section">
+                  <div class="section-head">
+                <div>
+                      <h2>Career Direction</h2>
+                      <p>Tell us what you want first. This becomes the base for role matching, coaching and resume versions.</p>
+                </div>
+              </div>
+                  <div class="form-grid three-col">
+                  <label>Preferred role
+                    <select>
+                      <option>Business Analyst</option>
+                      <option>Digital Marketing Analyst</option>
+                      <option>Operations Executive</option>
+                      <option>HR Executive</option>
+                      <option>Finance Analyst</option>
+                      <option>Business Development Associate</option>
+                    </select>
+                  </label>
+                  <label>Secondary role
+                    <select>
+                      <option>Marketing Analyst</option>
+                      <option>Operations Executive</option>
+                      <option>Product Associate</option>
+                      <option>HR Analyst</option>
+                      <option>Finance Associate</option>
+                    </select>
+                  </label>
+                  <label>Career goal
+                    <select>
+                      <option>First full-time job</option>
+                      <option>Internship</option>
+                      <option>Career switch</option>
+                      <option>Promotion in current role</option>
+                      <option>Freelance or consulting work</option>
+                    </select>
+                  </label>
+                  <label>Target joining timeline
+                    <select>
+                      <option>Immediately</option>
+                      <option>Within 1 month</option>
+                      <option>Within 3 months</option>
+                      <option>After semester completion</option>
+                    </select>
+                  </label>
+                    <label class="field-wide">Why this career path?
+                      <textarea>I want an entry-level analyst role where I can combine business understanding, dashboards, Excel and client communication. I prefer a structured learning environment.</textarea>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="section intake-section">
+                  <div class="section-head">
+                    <div>
+                      <h2>Job Expectations</h2>
+                      <p>These inputs help filter opportunities that are realistic and acceptable for the student.</p>
+                    </div>
+                  </div>
+                  <div class="form-grid three-col">
+                  <label>Work mode
+                    <select>
+                      <option>Hybrid</option>
+                      <option>Remote</option>
+                      <option>On-site</option>
+                      <option>Open to any</option>
+                    </select>
+                  </label>
+                  <label>Preferred location
+                    <input value="Pune, Bengaluru">
+                  </label>
+                  <label>Expected salary
+                    <input value="6 LPA to 8 LPA">
+                  </label>
+                  <label>Minimum acceptable salary
+                    <input value="5 LPA">
+                  </label>
+                  <label>Notice period
+                    <input value="Immediate">
+                  </label>
+                  <label>Preferred company type
+                    <select>
+                      <option>EdTech or SaaS</option>
+                      <option>Startup</option>
+                      <option>MNC</option>
+                      <option>Consulting</option>
+                      <option>Any good learning opportunity</option>
+                    </select>
+                  </label>
+                  <label>Recruiter visibility
+                    <select>
+                      <option>Verified evidence only</option>
+                      <option>Full profile</option>
+                      <option>Hidden until approved</option>
+                    </select>
+                  </label>
+                  </div>
+                </div>
+
+                <div class="section intake-section">
+                  <div class="section-head">
+                    <div>
+                      <h2>Industries, Skills & Experience</h2>
+                      <p>Choose what you know and where you want to work. The benchmark will validate these claims.</p>
+                    </div>
+                  </div>
+                  <div class="form-grid">
+                    <label>Experience level
+                      <select>
+                        <option>Fresher</option>
+                        <option>Internship completed</option>
+                        <option>0-1 year work experience</option>
+                        <option>1-3 years work experience</option>
+                        <option>Family business / informal work</option>
+                      </select>
+                    </label>
+                    <label>Application status
+                      <select>
+                        <option>Not started applying</option>
+                        <option>Applied to 1-5 jobs</option>
+                        <option>Applied to 6-15 jobs</option>
+                        <option>Interview calls received</option>
+                        <option>Offer in progress</option>
+                      </select>
+                    </label>
+                    <label class="field-wide">LinkedIn / portfolio link
+                      <input value="linkedin.com/in/priya-sharma">
+                    </label>
+                    <div class="form-section-title">Industry Interests</div>
+                  <div class="check-grid">
+                    <label class="choice-card"><input type="checkbox" checked> EdTech</label>
+                    <label class="choice-card"><input type="checkbox" checked> IT / SaaS</label>
+                    <label class="choice-card"><input type="checkbox"> BFSI</label>
+                    <label class="choice-card"><input type="checkbox"> FMCG</label>
+                    <label class="choice-card"><input type="checkbox"> Consulting</label>
+                    <label class="choice-card"><input type="checkbox"> Healthcare</label>
+                  </div>
+
+                  <div class="form-section-title">Current Skills & Tools</div>
+                  <div class="check-grid">
+                    <label class="choice-card"><input type="checkbox" checked> Excel</label>
+                    <label class="choice-card"><input type="checkbox" checked> Presentations</label>
+                    <label class="choice-card"><input type="checkbox"> SQL</label>
+                    <label class="choice-card"><input type="checkbox"> Power BI</label>
+                    <label class="choice-card"><input type="checkbox" checked> Business cases</label>
+                    <label class="choice-card"><input type="checkbox"> GA4 / reporting</label>
+                  </div>
+                    <label class="field-wide">Work or project experience
+                      <textarea>Created an Excel sales dashboard, presented a consumer behavior case, and supported a college event operations team.</textarea>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="section intake-section">
+                  <div class="section-head">
+                    <div>
+                      <h2>Confidence, Constraints & Support</h2>
+                      <p>This helps the placement team decide whether the student needs counseling, practice or coaching first.</p>
+                    </div>
+                  </div>
+                  <div class="form-grid">
+                    <label>Time available for prep per week
+                      <select>
+                        <option>Less than 3 hours</option>
+                        <option>3-5 hours</option>
+                        <option selected>6-8 hours</option>
+                        <option>More than 8 hours</option>
+                      </select>
+                    </label>
+                    <label>Biggest current concern
+                      <select>
+                        <option>Not sure which role fits me</option>
+                        <option>Aptitude tests</option>
+                        <option>Interview confidence</option>
+                        <option>Resume is weak</option>
+                        <option>Need relevant jobs</option>
+                      </select>
+                    </label>
+                  <label class="range-field">Role clarity
+                    <input type="range" min="1" max="5" value="3">
+                    <span class="range-scale"><span>Confused</span><span>Clear</span></span>
+                  </label>
+                  <label class="range-field">Interview confidence
+                    <input type="range" min="1" max="5" value="2">
+                    <span class="range-scale"><span>Low</span><span>High</span></span>
+                  </label>
+                  <label class="range-field">Communication confidence
+                    <input type="range" min="1" max="5" value="4">
+                    <span class="range-scale"><span>Needs help</span><span>Strong</span></span>
+                  </label>
+                  <label class="range-field">Aptitude confidence
+                    <input type="range" min="1" max="5" value="2">
+                    <span class="range-scale"><span>Needs help</span><span>Strong</span></span>
+                  </label>
+
+                  <div class="form-section-title">Constraints & Support Needed</div>
+                  <div class="check-grid">
+                    <label class="choice-card"><input type="checkbox" checked> Need career counseling</label>
+                    <label class="choice-card"><input type="checkbox" checked> Need aptitude practice</label>
+                    <label class="choice-card"><input type="checkbox"> Location constraint</label>
+                    <label class="choice-card"><input type="checkbox"> Need resume help</label>
+                    <label class="choice-card"><input type="checkbox" checked> Need mock interviews</label>
+                    <label class="choice-card"><input type="checkbox"> Need English support</label>
+                  </div>
+
+                    <label class="field-wide">What kind of job are you expecting?
+                    <textarea>Looking for an entry-level analyst role where I can use business understanding, Excel, dashboards and client communication. Prefer a role with learning support and structured training.</textarea>
+                  </label>
+                    <label class="field-wide">Career summary
+                    <textarea>MBA student with analytics coursework, business case projects, presentation experience and interest in data-backed decision making.</textarea>
+                  </label>
+                </div>
+              </div>
+              </div>
+
+              <aside class="intake-summary-col">
+                <div class="section">
+              <div class="section-head">
+                <div>
+                      <h2>What Career OS Understands</h2>
+                      <p>This summary updates the profile, recommendations and placement signals.</p>
+                </div>
+                <span class="pill good">92% complete</span>
+              </div>
+              <div class="skill-bars">
+                <div class="skill"><div><span>Goals and preferences</span><span>100%</span></div><div class="meter"><i style="width: 100%"></i></div></div>
+                <div class="skill"><div><span>Job expectations</span><span>94%</span></div><div class="meter"><i style="width: 94%"></i></div></div>
+                <div class="skill"><div><span>Skills and proof</span><span>72%</span></div><div class="meter"><i style="width: 72%"></i></div></div>
+                <div class="skill"><div><span>Constraints captured</span><span>88%</span></div><div class="meter"><i style="width: 88%"></i></div></div>
+                <div class="skill"><div><span>Recruiter profile polish</span><span>68%</span></div><div class="meter warn"><i style="width: 68%"></i></div></div>
+              </div>
+                </div>
+
+                <div class="section">
+                  <div class="summary-list">
+                    <div class="summary-item"><span class="step-num">G</span><div><strong>Student goal</strong><span>First full-time analyst job in EdTech or SaaS, hybrid preferred, expected salary 6-8 LPA.</span></div></div>
+                    <div class="summary-item"><span class="step-num">S</span><div><strong>Current skill signal</strong><span>Strong Excel, presentations and business cases. SQL and Power BI need validation.</span></div></div>
+                    <div class="summary-item"><span class="step-num">R</span><div><strong>Readiness risk</strong><span>Role clarity and aptitude confidence are moderate, so benchmark and counseling should happen early.</span></div></div>
+                    <div class="summary-item"><span class="step-num">N</span><div><strong>Recommended support</strong><span>Aptitude practice, mock interviews and resume help should be suggested after intake.</span></div></div>
+                  </div>
+                  <div class="top-actions" style="margin-top: 16px;">
+                    <button class="btn" data-profile-tab="profile-benchmark">Go to Benchmark</button>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </div>
+
+          <div class="profile-tab-panel" id="profile-benchmark">
+          <div class="grid">
+            <div class="section">
+              <div class="section-head">
+                <div>
+                  <h2>Initial Career Readiness Benchmark</h2>
+                  <p>A 45-60 minute assessment taken during profile intake to benchmark current capability, role fit and support needs.</p>
+                </div>
+                <button class="btn primary" data-action="start-intake-assessment">Start Benchmark</button>
+              </div>
+              <div class="benchmark-grid">
+                <article class="benchmark-card">
+                  <div class="benchmark-meta"><span class="pill">4 questions</span><span class="pill">25% weight</span></div>
+                  <h3>Academic / Technical Skills</h3>
+                  <p>Program knowledge, business concepts, analytics application and course-linked understanding.</p>
+                  <div class="skill"><div><span>Current baseline</span><span>64</span></div><div class="meter warn"><i style="width: 64%"></i></div></div>
+                </article>
+                <article class="benchmark-card">
+                  <div class="benchmark-meta"><span class="pill">4 questions</span><span class="pill">15% weight</span></div>
+                  <h3>Aptitude Skills</h3>
+                  <p>Quantitative ability, logical reasoning, verbal reasoning, data interpretation, speed and accuracy.</p>
+                  <div class="skill"><div><span>Current baseline</span><span>52</span></div><div class="meter hot"><i style="width: 52%"></i></div></div>
+                </article>
+                <article class="benchmark-card">
+                  <div class="benchmark-meta"><span class="pill">2 prompts</span><span class="pill">20% weight</span></div>
+                  <h3>Writing Skills</h3>
+                  <p>Recruiter email, business response quality, grammar, clarity, tone and professional structure.</p>
+                  <div class="skill"><div><span>Current baseline</span><span>58</span></div><div class="meter warn"><i style="width: 58%"></i></div></div>
+                </article>
+                <article class="benchmark-card">
+                  <div class="benchmark-meta"><span class="pill">4 questions</span><span class="pill">20% weight</span></div>
+                  <h3>Behavioral & Workplace Skills</h3>
+                  <p>Communication, ownership, collaboration, adaptability, judgment, ethics and feedback mindset.</p>
+                  <div class="skill"><div><span>Current baseline</span><span>71</span></div><div class="meter"><i style="width: 71%"></i></div></div>
+                </article>
+                <article class="benchmark-card">
+                  <div class="benchmark-meta"><span class="pill">4 items</span><span class="pill">20% weight</span></div>
+                  <h3>Communication Skills</h3>
+                  <p>Self-introduction, interview response structure, confidence signals and role awareness.</p>
+                  <div class="skill"><div><span>Current baseline</span><span>48</span></div><div class="meter hot"><i style="width: 48%"></i></div></div>
+                </article>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <div class="assessment-modal" id="assessment-modal" hidden>
+            <form class="assessment-runner" id="intake-assessment" novalidate>
+              <div class="section-head">
+                <div>
+                  <h2>Take Benchmark Assessment</h2>
+                  <p>Complete each section in order. Scores are shown immediately after final submission and saved as the student's baseline.</p>
+                </div>
+                <div class="top-actions">
+                  <span class="pill" id="section-progress">Section 1 of 5</span>
+                  <button class="btn ghost" type="button" id="close-assessment">Close</button>
+                </div>
+              </div>
+
+              <div class="assessment-stepper" aria-label="Assessment sections">
+                <button type="button" class="active" data-assessment-step="0">Academic<span>Technical skills</span></button>
+                <button type="button" data-assessment-step="1">Aptitude<span>Analytical thinking</span></button>
+                <button type="button" data-assessment-step="2">Writing<span>Business writing</span></button>
+                <button type="button" data-assessment-step="3">Behavioral<span>Workplace skills</span></button>
+                <button type="button" data-assessment-step="4">Communication<span>Interview clarity</span></button>
+              </div>
+
+              <div class="assessment-section" data-step="0">
+                <h3>Academic / Technical Skills</h3>
+                <p>Checks program understanding and ability to apply concepts to business situations.</p>
+                <fieldset class="benchmark-question" data-category="academic">
+                  <legend>1. A company's sales are flat although website visits increased. What should an MBA student check first?</legend>
+                  <div class="option-list">
+                    <label><input type="radio" name="q1" value="1" required> Increase advertising spend immediately</label>
+                    <label><input type="radio" name="q1" value="4"> Compare conversion rate, lead quality and purchase drop-off</label>
+                    <label><input type="radio" name="q1" value="2"> Change the company logo</label>
+                    <label><input type="radio" name="q1" value="0"> Ignore visits because only revenue matters</label>
+                  </div>
+                </fieldset>
+                <fieldset class="benchmark-question" data-category="academic">
+                  <legend>2. Which statement best explains working capital?</legend>
+                  <div class="option-list">
+                    <label><input type="radio" name="q2" value="4" required> Current assets minus current liabilities</label>
+                    <label><input type="radio" name="q2" value="1"> Total sales minus marketing cost</label>
+                    <label><input type="radio" name="q2" value="2"> Salary budget for employees only</label>
+                    <label><input type="radio" name="q2" value="0"> Long-term loan amount only</label>
+                  </div>
+                </fieldset>
+                <fieldset class="benchmark-question" data-category="academic">
+                  <legend>3. A brand wants to target working professionals for an online MBA. Which marketing framework is most relevant?</legend>
+                  <div class="option-list">
+                    <label><input type="radio" name="q3" value="1" required> FIFO</label>
+                    <label><input type="radio" name="q3" value="4"> Segmentation, targeting and positioning</label>
+                    <label><input type="radio" name="q3" value="2"> Depreciation schedule</label>
+                    <label><input type="radio" name="q3" value="0"> Payroll reconciliation</label>
+                  </div>
+                </fieldset>
+                <fieldset class="benchmark-question" data-category="academic">
+                  <legend>4. In a dashboard project, what makes an insight useful for management?</legend>
+                  <div class="option-list">
+                    <label><input type="radio" name="q4" value="0" required> It uses the most colors</label>
+                    <label><input type="radio" name="q4" value="2"> It repeats every number from the raw data</label>
+                    <label><input type="radio" name="q4" value="4"> It connects data to a business decision or action</label>
+                    <label><input type="radio" name="q4" value="1"> It avoids mentioning any risk</label>
+                  </div>
+                </fieldset>
+              </div>
+
+              <div class="assessment-section" data-step="1" hidden>
+                <h3>Aptitude & Analytical Thinking</h3>
+                <p>Checks job-test readiness, speed, reasoning and data interpretation.</p>
+                <fieldset class="benchmark-question" data-category="aptitude">
+                  <legend>5. A product price increases from 800 to 1,000. What is the percentage increase?</legend>
+                  <div class="option-list">
+                    <label><input type="radio" name="q5" value="2" required> 20%</label>
+                    <label><input type="radio" name="q5" value="4"> 25%</label>
+                    <label><input type="radio" name="q5" value="1"> 15%</label>
+                    <label><input type="radio" name="q5" value="0"> 40%</label>
+                  </div>
+                </fieldset>
+                <fieldset class="benchmark-question" data-category="aptitude">
+                  <legend>6. If sales are 120, 150, 180 and 210 across four months, what is the next value if the trend continues?</legend>
+                  <div class="option-list">
+                    <label><input type="radio" name="q6" value="0" required> 220</label>
+                    <label><input type="radio" name="q6" value="4"> 240</label>
+                    <label><input type="radio" name="q6" value="2"> 230</label>
+                    <label><input type="radio" name="q6" value="1"> 260</label>
+                  </div>
+                </fieldset>
+                <fieldset class="benchmark-question" data-category="aptitude">
+                  <legend>7. Which option is the best conclusion if Region A has higher revenue but lower profit than Region B?</legend>
+                  <div class="option-list">
+                    <label><input type="radio" name="q7" value="1" required> Region A is always better</label>
+                    <label><input type="radio" name="q7" value="4"> Region A may have higher cost or discounting and needs margin analysis</label>
+                    <label><input type="radio" name="q7" value="0"> Region B should be closed immediately</label>
+                    <label><input type="radio" name="q7" value="2"> Only revenue should be reported</label>
+                  </div>
+                </fieldset>
+                <fieldset class="benchmark-question" data-category="aptitude">
+                  <legend>8. Choose the word closest in meaning to "evaluate".</legend>
+                  <div class="option-list">
+                    <label><input type="radio" name="q8" value="4" required> Assess</label>
+                    <label><input type="radio" name="q8" value="1"> Ignore</label>
+                    <label><input type="radio" name="q8" value="0"> Delay</label>
+                    <label><input type="radio" name="q8" value="2"> Copy</label>
+                  </div>
+                </fieldset>
+              </div>
+
+              <div class="assessment-section" data-step="2" hidden>
+                <h3>Writing Skills</h3>
+                <p>Checks business writing, recruiter communication, clarity, structure and professional tone.</p>
+                <fieldset class="benchmark-question" data-category="writing" data-text-score="writing">
+                  <legend>9. Write a short email to a recruiter asking for an update after an interview.</legend>
+                  <textarea name="q9" required placeholder="Dear Recruiter, thank you for the opportunity..."></textarea>
+                </fieldset>
+                <fieldset class="benchmark-question" data-category="writing" data-text-score="writing">
+                  <legend>10. In 3-4 lines, explain one project from your MBA program and the business value it created.</legend>
+                  <textarea name="q10" required placeholder="In my analytics project, I created..."></textarea>
+                </fieldset>
+              </div>
+
+              <div class="assessment-section" data-step="3" hidden>
+                <h3>Behavioral & Workplace Skills</h3>
+                <p>Checks judgment, ownership, collaboration, communication and learning mindset.</p>
+                <fieldset class="benchmark-question" data-category="behavioral">
+                  <legend>11. A teammate is not contributing to a group project. What would you do first?</legend>
+                  <div class="option-list">
+                    <label><input type="radio" name="q11" value="2" required> Complete their part yourself without discussion</label>
+                    <label><input type="radio" name="q11" value="1"> Complain publicly in the group</label>
+                    <label><input type="radio" name="q11" value="4"> Speak to them, understand the issue and agree on clear next steps</label>
+                    <label><input type="radio" name="q11" value="0"> Stop working until they respond</label>
+                  </div>
+                </fieldset>
+                <fieldset class="benchmark-question" data-category="behavioral">
+                  <legend>12. You receive critical feedback on your presentation. What is the strongest response?</legend>
+                  <div class="option-list">
+                    <label><input type="radio" name="q12" value="4" required> Ask for specifics, revise the presentation and practice again</label>
+                    <label><input type="radio" name="q12" value="1"> Defend every slide immediately</label>
+                    <label><input type="radio" name="q12" value="2"> Ignore the feedback but thank the person</label>
+                    <label><input type="radio" name="q12" value="0"> Avoid presenting in future</label>
+                  </div>
+                </fieldset>
+                <fieldset class="benchmark-question" data-category="behavioral">
+                  <legend>13. You may miss a deadline because of an unexpected issue. What should you do?</legend>
+                  <div class="option-list">
+                    <label><input type="radio" name="q13" value="0" required> Wait until the deadline passes</label>
+                    <label><input type="radio" name="q13" value="4"> Inform early, explain impact and propose a revised plan</label>
+                    <label><input type="radio" name="q13" value="1"> Blame another person</label>
+                    <label><input type="radio" name="q13" value="2"> Submit incomplete work without context</label>
+                  </div>
+                </fieldset>
+                <fieldset class="benchmark-question" data-category="behavioral">
+                  <legend>14. A recruiter asks about a skill you have only basic knowledge of. What is the best answer?</legend>
+                  <div class="option-list">
+                    <label><input type="radio" name="q14" value="1" required> Claim expert-level experience</label>
+                    <label><input type="radio" name="q14" value="4"> Be honest, explain what you know and mention your learning plan</label>
+                    <label><input type="radio" name="q14" value="0"> Change the topic completely</label>
+                    <label><input type="radio" name="q14" value="2"> Say it is not important for any job</label>
+                  </div>
+                </fieldset>
+              </div>
+
+              <div class="assessment-section" data-step="4" hidden>
+                <h3>Communication Skills</h3>
+                <p>Checks role explanation, interview answer structure, confidence signals and spoken-response readiness.</p>
+                <fieldset class="benchmark-question" data-category="communication">
+                  <legend>15. What does a Business Analyst usually do?</legend>
+                  <div class="option-list">
+                    <label><input type="radio" name="q15" value="0" required> Only designs advertisements</label>
+                    <label><input type="radio" name="q15" value="4"> Understands business problems, analyzes data/processes and recommends solutions</label>
+                    <label><input type="radio" name="q15" value="1"> Only manages payroll</label>
+                    <label><input type="radio" name="q15" value="2"> Only writes software code</label>
+                  </div>
+                </fieldset>
+                <fieldset class="benchmark-question" data-category="communication">
+                  <legend>16. Which action best improves interview readiness?</legend>
+                  <div class="option-list">
+                    <label><input type="radio" name="q16" value="4" required> Practice role-specific questions, use project examples and review rubric feedback</label>
+                    <label><input type="radio" name="q16" value="1"> Memorize one generic introduction only</label>
+                    <label><input type="radio" name="q16" value="0"> Avoid mock interviews</label>
+                    <label><input type="radio" name="q16" value="2"> Only change resume font size</label>
+                  </div>
+                </fieldset>
+                <fieldset class="benchmark-question" data-category="communication" data-text-score="communication">
+                  <legend>17. Write your 45-second self-introduction for an interview.</legend>
+                  <textarea name="q17" required placeholder="Hello, my name is..."></textarea>
+                </fieldset>
+                <fieldset class="benchmark-question" data-category="communication" data-text-score="communication">
+                  <legend>18. Answer this interview question: Why should we consider you for an analyst role?</legend>
+                  <textarea name="q18" required placeholder="You should consider me because..."></textarea>
+                </fieldset>
+              </div>
+
+              <div class="top-actions">
+                <button class="btn ghost" type="reset" id="reset-benchmark">Reset</button>
+                <button class="btn" type="button" id="prev-benchmark">Previous Section</button>
+                <button class="btn primary" type="button" id="next-benchmark">Next Section</button>
+                <button class="btn primary" type="submit" id="submit-benchmark" hidden>Submit & View Score</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="profile-tab-panel" id="profile-analysis">
+            <div class="grid">
+            <div class="benchmark-result" id="benchmark-result" hidden>
+              <div class="result-hero">
+                <div class="score-ring" id="result-ring" style="--score: 0"><div><span id="overall-score">0</span><small>benchmark %</small></div></div>
+                <div class="result-copy">
+                  <h3 id="result-level">Benchmark Result</h3>
+                  <p id="result-summary">Submit the assessment to generate the student's readiness benchmark.</p>
+                  <div class="benchmark-meta" style="margin-top: 10px;">
+                    <span class="pill" id="student-type">Student type</span>
+                    <span class="pill warn" id="placement-risk">Placement risk</span>
+                    <span class="pill good" id="role-fit">Role fit</span>
+                    <span class="pill good">Trust score: 100%</span>
+                  </div>
+                </div>
+              </div>
+              <div class="result-bars">
+                <div class="result-card"><strong>Academic / Technical</strong><span id="academic-score">0%</span><div class="meter"><i id="academic-meter" style="width: 0%"></i></div></div>
+                <div class="result-card"><strong>Aptitude Skills</strong><span id="aptitude-score">0%</span><div class="meter"><i id="aptitude-meter" style="width: 0%"></i></div></div>
+                <div class="result-card"><strong>Writing Skills</strong><span id="writing-score">0%</span><div class="meter"><i id="writing-meter" style="width: 0%"></i></div></div>
+                <div class="result-card"><strong>Behavioral Skills</strong><span id="behavioral-score">0%</span><div class="meter"><i id="behavioral-meter" style="width: 0%"></i></div></div>
+                <div class="result-card"><strong>Communication Skills</strong><span id="communication-score">0%</span><div class="meter"><i id="communication-meter" style="width: 0%"></i></div></div>
+              </div>
+              <div class="section flush" style="box-shadow: none;">
+                <table class="table">
+                  <thead><tr><th>Skill Area</th><th>Weight</th><th>Score</th><th>Benchmark</th></tr></thead>
+                  <tbody id="report-score-table">
+                    <tr><td>Academic / Technical</td><td>25%</td><td>0/100</td><td><span class="pill">Pending</span></td></tr>
+                    <tr><td>Aptitude</td><td>15%</td><td>0/100</td><td><span class="pill">Pending</span></td></tr>
+                    <tr><td>Writing</td><td>20%</td><td>0/100</td><td><span class="pill">Pending</span></td></tr>
+                    <tr><td>Behavioral</td><td>20%</td><td>0/100</td><td><span class="pill">Pending</span></td></tr>
+                    <tr><td>Communication</td><td>20%</td><td>0/100</td><td><span class="pill">Pending</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="action-list" id="result-actions"></div>
+            </div>
+
+            <div class="grid two">
+              <div class="section">
+                <div class="section-head">
+                  <div>
+                    <h2>Assessment Report Structure</h2>
+                    <p>The report follows the sample format: weighted summary, skill-wise scores, response quality and suggested evaluation areas.</p>
+                  </div>
+                </div>
+                <div class="question-grid">
+                  <article class="question-card">
+                    <span class="pill">25%</span>
+                    <h3>Academic / Technical</h3>
+                    <p>Program knowledge, course concepts and business application questions.</p>
+                    <p><strong>Signal:</strong> subject readiness for the target role.</p>
+                  </article>
+                  <article class="question-card">
+                    <span class="pill">15%</span>
+                    <h3>Aptitude</h3>
+                    <p>Quantitative ability, reasoning, vocabulary and data interpretation.</p>
+                    <p><strong>Signal:</strong> screening-test readiness.</p>
+                  </article>
+                  <article class="question-card">
+                    <span class="pill">20%</span>
+                    <h3>Writing</h3>
+                    <p>Recruiter email and project explanation scored for clarity, tone and structure.</p>
+                    <p><strong>Signal:</strong> professional written communication.</p>
+                  </article>
+                  <article class="question-card">
+                    <span class="pill">20%</span>
+                    <h3>Behavioral + Communication</h3>
+                    <p>Workplace judgment, self-introduction and interview answer structure.</p>
+                    <p><strong>Signal:</strong> coaching need and placement readiness.</p>
+                  </article>
+                </div>
+              </div>
+
+              <div class="section">
+                <div class="section-head">
+                  <div>
+                    <h2>Evaluation Output</h2>
+                    <p>The assessment produces a weighted report, response review signals and a preparation plan.</p>
+                  </div>
+                  <span class="pill warn">Report ready after submit</span>
+                </div>
+                <div class="action-list">
+                  <div class="action"><span class="step-num">O</span><div><strong>Overall score</strong><span>Weighted across academic, aptitude, writing, behavioral and communication skills.</span></div><span class="pill warn">Benchmark</span></div>
+                  <div class="action"><span class="step-num">S</span><div><strong>Strengths</strong><span>Highlights the highest scoring skill areas and strongest response signals.</span></div><span class="pill good">Report</span></div>
+                  <div class="action"><span class="step-num">G</span><div><strong>Gaps</strong><span>Flags low-scoring sections for targeted learning, coaching or detailed evaluation.</span></div><span class="pill hot">Action</span></div>
+                  <div class="action"><span class="step-num">P</span><div><strong>Preparation plan</strong><span>Creates next steps for aptitude practice, writing polish, mock interviews and academic bridge work.</span></div><span class="pill">Plan</span></div>
+                </div>
+              </div>
+            </div>
+            </div>
+          </div>
+
+          <div class="profile-tab-panel" id="profile-levels">
+            <div class="section">
+              <div class="section-head">
+                <div>
+                  <h2>Benchmark Levels</h2>
+                  <p>Scores are easy for students, coaches and placement teams to interpret consistently.</p>
+                </div>
+              </div>
+              <div class="score-scale">
+                <div class="score-band"><strong>0-39 Foundation</strong><span>Needs basic strengthening before role-specific preparation.</span></div>
+                <div class="score-band"><strong>40-54 Emerging</strong><span>Some readiness, but needs structure and guided support.</span></div>
+                <div class="score-band"><strong>55-69 Developing</strong><span>Employable with focused preparation and evidence building.</span></div>
+                <div class="score-band"><strong>70-84 Ready</strong><span>Can start applying with coaching and resume polish.</span></div>
+                <div class="score-band"><strong>85-100 Advanced</strong><span>Strong candidate for priority opportunities and fast-track drives.</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="portfolio" data-title="Career Portfolio" data-subtitle="Course progress, assignments, projects, badges and uploaded work become verified career evidence.">
+          <div class="grid two">
+            <div class="section">
+              <div class="section-head">
+                <div>
+                  <h2>Verified Evidence</h2>
+                  <p>Students can edit titles, hide sensitive work and choose what recruiters see.</p>
+                </div>
+                <button class="btn primary" data-action="upload-proof">Upload Proof</button>
+              </div>
+              <div class="evidence-list">
+                <article class="evidence">
+                  <div><h3>Sales Dashboard Analysis</h3><p>Excel dashboard from Business Analytics course. Includes monthly revenue trends, region comparison and two business insights.</p></div>
+                  <span class="pill good">Verified</span>
+                </article>
+                <article class="evidence">
+                  <div><h3>Consumer Behavior Case</h3><p>Marketing case presentation scored 78/100. Strong storytelling and structured recommendation.</p></div>
+                  <span class="pill good">Verified</span>
+                </article>
+                <article class="evidence">
+                  <div><h3>Internship Process Note</h3><p>Uploaded external proof. Coach review pending before recruiter visibility.</p></div>
+                  <span class="pill warn">Review</span>
+                </article>
+              </div>
+            </div>
+
+            <div class="section">
+              <div class="section-head">
+                <div>
+                  <h2>Portfolio Outputs</h2>
+                  <p>Evidence is reused across profile, resume, coaching and job matching.</p>
+                </div>
+              </div>
+              <div class="action-list">
+                <div class="action"><span class="step-num">A</span><div><strong>Shareable recruiter profile</strong><span>Evidence-backed skills, projects and readiness signals.</span></div><span class="pill">Public link</span></div>
+                <div class="action"><span class="step-num">B</span><div><strong>Resume-ready achievements</strong><span>Project outcomes become stronger resume bullets.</span></div><span class="pill">Resume</span></div>
+                <div class="action"><span class="step-num">C</span><div><strong>Coach context</strong><span>Coaches see projects, gaps and recent practice before every session.</span></div><span class="pill">Coaching</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="diagnostics" data-title="Readiness Diagnostics" data-subtitle="Weak-area preparation is tied to the student's target role and actual LMS evidence.">
+          <div class="grid two">
+            <div class="section">
+              <div class="section-head">
+                <div>
+                  <h2>Business Analyst Readiness</h2>
+                  <p>Score is refreshed after assessments, portfolio updates, resume edits and interviews.</p>
+                </div>
+                <button class="btn primary" data-action="refresh-score">Refresh Score</button>
+              </div>
+              <div class="skill-bars">
+                <div class="skill"><div><span>SQL for analysis</span><span>45</span></div><div class="meter hot"><i style="width: 45%"></i></div></div>
+                <div class="skill"><div><span>Dashboarding</span><span>52</span></div><div class="meter warn"><i style="width: 52%"></i></div></div>
+                <div class="skill"><div><span>Interview examples</span><span>48</span></div><div class="meter hot"><i style="width: 48%"></i></div></div>
+                <div class="skill"><div><span>Business cases</span><span>78</span></div><div class="meter"><i style="width: 78%"></i></div></div>
+                <div class="skill"><div><span>Presentations</span><span>74</span></div><div class="meter"><i style="width: 74%"></i></div></div>
+              </div>
+            </div>
+            <div class="section">
+              <div class="section-head">
+                <div>
+                  <h2>Gap-To-Action Plan</h2>
+                  <p>The system converts weaknesses into course, practice and portfolio actions.</p>
+                </div>
+              </div>
+              <table class="table">
+                <thead><tr><th>Gap</th><th>Action</th><th>Target</th></tr></thead>
+                <tbody>
+                  <tr><td>SQL</td><td>Micro-course + assessment</td><td>70+</td></tr>
+                  <tr><td>Dashboarding</td><td>Sales dashboard project</td><td>Portfolio proof</td></tr>
+                  <tr><td>Interview examples</td><td>2 mock interviews</td><td>Coach approved</td></tr>
+                  <tr><td>Resume clarity</td><td>Rewrite analyst bullets</td><td>75+ ATS</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="practice" data-title="Assessment & Practice Hub" data-subtitle="Practice becomes measurable career evidence, not a disconnected test bank.">
+          <div class="tabbar" role="tablist">
+            <button class="active" data-filter="all">All</button>
+            <button data-filter="priority">Priority</button>
+            <button data-filter="completed">Completed</button>
+          </div>
+          <div class="assessment-grid">
+            <article class="assessment" data-state="priority">
+              <div><h3>Aptitude + Logic</h3><p>Quant, verbal, reasoning and job-screening style tests.</p></div>
+              <div class="meta"><span class="pill">45 min</span><button class="btn primary" data-action="start-assessment">Start</button></div>
+            </article>
+            <article class="assessment" data-state="priority">
+              <div><h3>SQL For Analysis</h3><p>Role-specific query tasks for joins, grouping and business insights.</p></div>
+              <div class="meta"><span class="pill hot">Priority</span><button class="btn primary" data-action="start-assessment">Start</button></div>
+            </article>
+            <article class="assessment" data-state="all">
+              <div><h3>Communication</h3><p>Email writing, articulation and presentation clarity checks.</p></div>
+              <div class="meta"><span class="pill">30 min</span><button class="btn" data-action="start-assessment">Practice</button></div>
+            </article>
+            <article class="assessment" data-state="completed">
+              <div><h3>Business Case</h3><p>Scenario analysis with structured recommendation and tradeoffs.</p></div>
+              <div class="meta"><span class="pill good">78 score</span><button class="btn" data-action="view-feedback">Feedback</button></div>
+            </article>
+            <article class="assessment" data-state="all">
+              <div><h3>Personality + Work Style</h3><p>Self-awareness and coaching context for human sessions.</p></div>
+              <div class="meta"><span class="pill">Unlocked</span><button class="btn" data-action="start-assessment">Start</button></div>
+            </article>
+            <article class="assessment" data-state="priority">
+              <div><h3>Job Simulation</h3><p>Mock analyst task that creates portfolio evidence.</p></div>
+              <div class="meta"><span class="pill warn">Suggested</span><button class="btn primary" data-action="start-assessment">Start</button></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel" id="coaching" data-title="Interview Practice & Coaching" data-subtitle="AI scales frequent practice; human coaches handle judgment, confidence and accountability.">
+          <div class="grid two">
+            <div class="section">
+              <div class="section-head">
+                <div>
+                  <h2>AI Mock Interview</h2>
+                  <p>Role-specific question sets, transcript, rubric feedback and trend history.</p>
+                </div>
+                <button class="btn primary" data-action="start-mock">Start Mock</button>
+              </div>
+              <div class="action-list">
+                <div class="action"><span class="step-num">Q</span><div><strong>Tell me about a dashboard you built</strong><span>Practice evidence-backed storytelling from your analytics project.</span></div><span class="pill">Ready</span></div>
+                <div class="action"><span class="step-num">R</span><div><strong>Latest rubric</strong><span>Structure 63, clarity 71, confidence 52, evidence 68.</span></div><span class="pill warn">Improve</span></div>
+                <div class="action"><span class="step-num">T</span><div><strong>Trend</strong><span>Confidence has improved 8 points after two practice rounds.</span></div><span class="pill good">Up</span></div>
+              </div>
+            </div>
+
+            <div class="section">
+              <div class="section-head">
+                <div>
+                  <h2>Human Coaching</h2>
+                  <p>Book sessions, see coach notes and track follow-up action plans.</p>
+                </div>
+              </div>
+              <div class="coach-grid">
+                <article class="coach">
+                  <div class="coach-avatar">AR</div>
+                  <div><h3>Anita Rao</h3><p>Business analyst interviews, case storytelling, confidence building.</p><div class="slot-row"><button>Mon 4:00</button><button class="selected">Tue 6:00</button><button>Fri 11:00</button></div></div>
+                </article>
+                <article class="coach">
+                  <div class="coach-avatar">VM</div>
+                  <div><h3>Vikram Menon</h3><p>Analytics portfolio review, SQL preparation and dashboard critique.</p><div class="slot-row"><button>Wed 5:00</button><button>Thu 7:00</button><button>Sat 10:00</button></div></div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="resume" data-title="Job-Specific Resume Builder" data-subtitle="The resume adapts to the target job and pulls proof from verified student work.">
+          <div class="resume-shell">
+            <div class="section">
+              <div class="section-head">
+                <div>
+                  <h2>Resume Intelligence</h2>
+                  <p>Select a target job, analyze missing keywords and generate an improved version.</p>
+                </div>
+                <button class="btn primary" data-action="generate-resume">Generate</button>
+              </div>
+              <div class="resume-panel">
+                <label>Target job
+                  <select id="resume-job">
+                    <option>Business Analyst - EdTech</option>
+                    <option>Digital Marketing Analyst</option>
+                    <option>Operations Executive</option>
+                  </select>
+                </label>
+                <div class="skill"><div><span>Role fit</span><span>82%</span></div><div class="meter"><i style="width: 82%"></i></div></div>
+                <div class="skill"><div><span>ATS keywords</span><span>69%</span></div><div class="meter warn"><i style="width: 69%"></i></div></div>
+                <div class="skill"><div><span>Evidence strength</span><span>74%</span></div><div class="meter"><i style="width: 74%"></i></div></div>
+                <div class="skill"><div><span>Clarity</span><span>57%</span></div><div class="meter hot"><i style="width: 57%"></i></div></div>
+                <article class="resume-item">
+                  <h3>Suggested rewrite</h3>
+                  <p>Replace generic project text with measurable analyst bullets from the sales dashboard and business case evidence.</p>
+                </article>
+                <button class="btn" data-action="send-coach">Send to Coach</button>
+              </div>
+            </div>
+
+            <div class="resume-preview" aria-label="Resume preview">
+              <h2>Priya Sharma</h2>
+              <p>Business Analyst candidate with MBA coursework in analytics, business cases and presentation-led decision support.</p>
+              <h3>Selected Evidence</h3>
+              <ul>
+                <li>Built a sales dashboard that compared regional revenue trends and identified two underperforming product clusters.</li>
+                <li>Presented a consumer behavior case with structured recommendations, scoring 78/100 in faculty review.</li>
+                <li>Completed Excel fundamentals and business case modules with strong project evidence.</li>
+              </ul>
+              <h3>Targeted Improvements</h3>
+              <ul>
+                <li>Add SQL joins, aggregation and reporting keywords after completing the micro-course.</li>
+                <li>Quantify dashboard outcomes and add stakeholder recommendation language.</li>
+                <li>Attach portfolio link once coach approves the internship process note.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="jobs" data-title="Job Matching & Application Tracker" data-subtitle="Relevant opportunities are explainable, trackable and tied to preparation actions.">
+          <div class="grid two">
+            <div class="section">
+              <div class="section-head">
+                <div>
+                  <h2>Matched Opportunities</h2>
+                  <p>Matches use skills, education, projects, assessments, preferences, location and readiness score.</p>
+                </div>
+              </div>
+              <div class="job-list">
+                <article class="job">
+                  <div>
+                    <h3>Business Analyst - EdTech</h3>
+                    <p>Strong: analytics, business cases, projects. Improve: SQL depth.</p>
+                    <div class="why-match"><span>Use BA resume v2</span><span>Do SQL practice</span><span>Hybrid: Bengaluru</span></div>
+                  </div>
+                  <div class="match" style="--match: 89%">89%</div>
+                </article>
+                <article class="job">
+                  <div>
+                    <h3>Operations Executive</h3>
+                    <p>Strong: process case work. Improve: interview examples and Excel dashboards.</p>
+                    <div class="why-match"><span>Coach suggested</span><span>Evidence available</span><span>Pune role</span></div>
+                  </div>
+                  <div class="match" style="--match: 84%">84%</div>
+                </article>
+                <article class="job">
+                  <div>
+                    <h3>Digital Marketing Analyst</h3>
+                    <p>Strong: campaign project. Improve: GA4 and reporting depth.</p>
+                    <div class="why-match"><span>Skill gap: GA4</span><span>Resume update</span><span>Remote option</span></div>
+                  </div>
+                  <div class="match" style="--match: 78%">78%</div>
+                </article>
+              </div>
+            </div>
+
+            <div class="section flush">
+              <table class="table">
+                <thead><tr><th>Application</th><th>Status</th><th>Next Action</th></tr></thead>
+                <tbody>
+                  <tr><td>BA - EdTech</td><td><span class="pill warn">Ready to apply</span></td><td>Generate final resume</td></tr>
+                  <tr><td>Operations Executive</td><td><span class="pill">Saved</span></td><td>Book coach review</td></tr>
+                  <tr><td>Marketing Analyst</td><td><span class="pill hot">Gap</span></td><td>Complete GA4 task</td></tr>
+                  <tr><td>Campus Drive - Analytics</td><td><span class="pill good">Shortlisted</span></td><td>Mock interview due</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="architecture" data-title="Career OS Architecture" data-subtitle="How the student journey, LMS data, in-house intelligence layer, integrations and improvement loops work together.">
+          <div class="profile-tabs" role="tablist" aria-label="Architecture tabs">
+            <button class="active" type="button" data-architecture-tab="arch-overview">System Overview</button>
+            <button type="button" data-architecture-tab="arch-graph">Career Graph</button>
+            <button type="button" data-architecture-tab="arch-integrations">Integrations</button>
+            <button type="button" data-architecture-tab="arch-operations">Operations</button>
+            <button type="button" data-architecture-tab="arch-roadmap">Roadmap & Metrics</button>
+            <button type="button" data-architecture-tab="arch-pricing">Pricing</button>
+          </div>
+
+          <div class="profile-tab-panel active" id="arch-overview">
+            <div class="grid">
+              <div class="section">
+              <div class="section-head">
+                <div>
+                  <h2>End-To-End System Flow</h2>
+                  <p>Career OS sits inside the LMS and converts learning evidence into career actions, coaching priorities, resumes and relevant opportunities.</p>
+                </div>
+                <span class="pill good">LMS-native layer</span>
+              </div>
+              <div class="architecture-flow">
+                <div class="architecture-node"><span>01</span><strong>LMS Learning Data</strong><span>Courses, progress, grades, assignments, projects, attendance, certificates and faculty feedback.</span></div>
+                <div class="architecture-node"><span>02</span><strong>Profile Intake</strong><span>Goals, preferred roles, expectations, constraints, skills, experience and support needs.</span></div>
+                <div class="architecture-node core"><span>03</span><strong>Student Career Graph</strong><span>Unified student record combining learning evidence, readiness, portfolio proof and placement actions.</span></div>
+                <div class="architecture-node"><span>04</span><strong>Readiness Engine</strong><span>Assessment scores, weak areas, role fit, risk signals and recommended preparation path.</span></div>
+                <div class="architecture-node"><span>05</span><strong>Career Actions</strong><span>Practice, coaching, resume, job matching, application tracking and placement interventions.</span></div>
+              </div>
+            </div>
+
+              <div class="grid two">
+              <div class="section">
+                <div class="section-head">
+                  <div>
+                    <h2>Student Journey Architecture</h2>
+                    <p>Every student action updates the next recommendation and gives the placement team a clearer signal.</p>
+                  </div>
+                </div>
+                <div class="timeline">
+                  <div class="stage"><span>01</span><strong>Set Profile</strong><span>Role, industry, salary, location, work mode and constraints.</span></div>
+                  <div class="stage"><span>02</span><strong>Benchmark</strong><span>Academic, aptitude, writing, behavioral and communication assessment.</span></div>
+                  <div class="stage"><span>03</span><strong>Build Portfolio</strong><span>LMS projects and uploaded proof become recruiter evidence.</span></div>
+                  <div class="stage"><span>04</span><strong>Prepare</strong><span>Weak-area learning, practice tasks and job simulations.</span></div>
+                  <div class="stage"><span>05</span><strong>Coach</strong><span>AI mocks, human coaching, notes and action plans.</span></div>
+                  <div class="stage"><span>06</span><strong>Apply</strong><span>Explainable matches, resume version and application tracker.</span></div>
+                  <div class="stage"><span>07</span><strong>Improve</strong><span>Feedback, shortlists, rejections and interviews update readiness.</span></div>
+                </div>
+              </div>
+
+              <div class="section">
+                <div class="section-head">
+                  <div>
+                    <h2>Improvement Loop</h2>
+                    <p>The module should keep improving the student's readiness instead of ending after one assessment.</p>
+                  </div>
+                </div>
+                <div class="action-list">
+                  <div class="action"><span class="step-num">A</span><div><strong>Assess</strong><span>Initial benchmark, role-specific tests, writing samples and mock interviews.</span></div><span class="pill">Signal</span></div>
+                  <div class="action"><span class="step-num">B</span><div><strong>Diagnose</strong><span>Skill gaps, role mismatch, confidence risk, resume weakness and missing evidence.</span></div><span class="pill warn">Gaps</span></div>
+                  <div class="action"><span class="step-num">C</span><div><strong>Intervene</strong><span>Micro-courses, practice tasks, coaching sessions, resume rewrites and nudges.</span></div><span class="pill">Action</span></div>
+                  <div class="action"><span class="step-num">D</span><div><strong>Re-score</strong><span>Every completed action refreshes readiness, job match score and placement risk.</span></div><span class="pill good">Lift</span></div>
+                </div>
+              </div>
+            </div>
+            </div>
+          </div>
+
+          <div class="profile-tab-panel" id="arch-graph">
+            <div class="grid">
+            <div class="section">
+              <div class="section-head">
+                <div>
+                    <h2>Student Career Graph</h2>
+                    <p>The career graph is the owned in-house data layer that makes Career OS different from a normal placement portal.</p>
+                </div>
+              </div>
+                <div class="layer-grid">
+                <div class="layer-card">
+                    <div class="benchmark-meta"><span class="pill">Learning</span></div>
+                    <h3>LMS Evidence</h3>
+                  <ul>
+                      <li>Course completion, grades and attendance</li>
+                      <li>Assignments, projects and faculty feedback</li>
+                      <li>Certificates, badges and skill tags</li>
+                      <li>Weak topics and retake history</li>
+                  </ul>
+                </div>
+                <div class="layer-card">
+                    <div class="benchmark-meta"><span class="pill">Intent</span></div>
+                    <h3>Student Goals</h3>
+                  <ul>
+                      <li>Target roles, industries and work mode</li>
+                      <li>Salary, location and joining expectations</li>
+                      <li>Career confidence and constraints</li>
+                      <li>Support requested by the student</li>
+                    </ul>
+                  </div>
+                  <div class="layer-card">
+                    <div class="benchmark-meta"><span class="pill">Benchmark</span></div>
+                    <h3>Assessment Signals</h3>
+                    <ul>
+                      <li>Academic / technical score</li>
+                      <li>Aptitude, writing and communication score</li>
+                      <li>Behavioral judgment indicators</li>
+                      <li>Proctoring trust score and response review</li>
+                    </ul>
+                  </div>
+                  <div class="layer-card">
+                    <div class="benchmark-meta"><span class="pill">Proof</span></div>
+                    <h3>Portfolio Evidence</h3>
+                    <ul>
+                      <li>Verified projects and uploaded work samples</li>
+                      <li>Resume-ready achievement bullets</li>
+                      <li>Recruiter-visible profile permissions</li>
+                      <li>Coach-approved portfolio items</li>
+                    </ul>
+                  </div>
+                  <div class="layer-card">
+                    <div class="benchmark-meta"><span class="pill">Progress</span></div>
+                    <h3>Readiness History</h3>
+                    <ul>
+                      <li>Readiness score trend over time</li>
+                      <li>Completed interventions and practice tasks</li>
+                      <li>Coach notes and mock interview rubrics</li>
+                      <li>Resume versions and ATS improvement</li>
+                    </ul>
+                  </div>
+                  <div class="layer-card">
+                    <div class="benchmark-meta"><span class="pill">Outcome</span></div>
+                    <h3>Placement Outcomes</h3>
+                    <ul>
+                      <li>Applications, shortlists and interviews</li>
+                      <li>Rejections, feedback and offer status</li>
+                      <li>Job match reasons and missing skills</li>
+                      <li>Cohort-level readiness lift analytics</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+              <div class="section">
+                <div class="section-head">
+                  <div>
+                    <h2>Readiness Engine Logic</h2>
+                    <p>The engine should explain why a student is ready, where they are weak and which action improves odds.</p>
+                  </div>
+                </div>
+                <div class="kpi-row">
+                  <div class="kpi"><span>Profile completeness</span><strong>10%</strong><div class="meter"><i style="width: 100%"></i></div><em>Intent signal</em></div>
+                  <div class="kpi"><span>LMS evidence</span><strong>20%</strong><div class="meter"><i style="width: 84%"></i></div><em>Verified proof</em></div>
+                  <div class="kpi"><span>Benchmark score</span><strong>30%</strong><div class="meter warn"><i style="width: 62%"></i></div><em>Skill baseline</em></div>
+                  <div class="kpi"><span>Interview + resume</span><strong>25%</strong><div class="meter hot"><i style="width: 54%"></i></div><em>Conversion risk</em></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-tab-panel" id="arch-integrations">
+            <div class="grid">
+              <div class="section">
+                <div class="section-head">
+                  <div>
+                    <h2>Build Vs Integrate Decision Table</h2>
+                    <p>Use partners for mature workflows; own the intelligence, evidence and outcome analytics layer.</p>
+                  </div>
+                </div>
+                <table class="table">
+                  <thead><tr><th>Capability</th><th>Approach</th><th>Why</th><th>Priority</th></tr></thead>
+                  <tbody>
+                    <tr><td>Student Career Graph</td><td><span class="pill good">Build</span></td><td>Depends on proprietary LMS and outcome data.</td><td>MVP</td></tr>
+                    <tr><td>Assessment Delivery</td><td><span class="pill warn">Integrate</span></td><td>Vendors already support proctoring, test banks and reports.</td><td>MVP</td></tr>
+                    <tr><td>Resume Builder</td><td><span class="pill">Build core + AI API</span></td><td>Needs LMS evidence extraction plus AI drafting.</td><td>MVP</td></tr>
+                    <tr><td>AI Mock Interviews</td><td><span class="pill warn">Integrate first</span></td><td>Faster to use partner interview workflows.</td><td>Phase 2</td></tr>
+                    <tr><td>Job Feeds / ATS</td><td><span class="pill warn">Integrate</span></td><td>Supply side is expensive to build from scratch.</td><td>Phase 2</td></tr>
+                    <tr><td>Admin Analytics</td><td><span class="pill good">Build</span></td><td>Placement operations need custom cohort and risk views.</td><td>MVP</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="layer-grid">
+                <div class="layer-card"><div class="benchmark-meta"><span class="pill">LMS</span><span class="pill good">Real-time</span></div><h3>Internal APIs</h3><ul><li>Courses, projects, grades, attendance</li><li>Certificates, badges and feedback</li><li>Student identity and enrollment status</li></ul></div>
+                <div class="layer-card"><div class="benchmark-meta"><span class="pill">Assessment</span><span class="pill warn">API / LTI</span></div><h3>Assessment Vendor</h3><ul><li>Test launch, proctoring and trust score</li><li>Section scores and response review</li><li>Report import into Career Graph</li></ul></div>
+                <div class="layer-card"><div class="benchmark-meta"><span class="pill">AI</span><span class="pill">API</span></div><h3>AI Services</h3><ul><li>Resume draft, cover letter and LinkedIn summary</li><li>Interview feedback and coaching plan</li><li>Skill gap explanation and nudges</li></ul></div>
+                <div class="layer-card"><div class="benchmark-meta"><span class="pill">Coaching</span><span class="pill">Calendar</span></div><h3>Coach Workflow</h3><ul><li>Availability, booking and reminders</li><li>Coach notes and session rubrics</li><li>Follow-up action plans</li></ul></div>
+                <div class="layer-card"><div class="benchmark-meta"><span class="pill">Jobs</span><span class="pill warn">Feed / ATS</span></div><h3>Opportunity Sources</h3><ul><li>Approved job feeds and partner portals</li><li>ATS status sync where available</li><li>Structured imports when APIs are not available</li></ul></div>
+                <div class="layer-card"><div class="benchmark-meta"><span class="pill">Comms</span><span class="pill">Events</span></div><h3>Nudges</h3><ul><li>Email, WhatsApp or LMS notifications</li><li>Incomplete profile alerts</li><li>Practice, interview and application reminders</li></ul></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-tab-panel" id="arch-operations">
+            <div class="grid">
+              <div class="grid two">
+                <div class="section">
+                  <div class="section-head">
+                    <div>
+                      <h2>Admin / Placement Workflow</h2>
+                      <p>The operating console turns student data into timely interventions.</p>
+                    </div>
+                  </div>
+                  <div class="action-list">
+                    <div class="action"><span class="step-num">1</span><div><strong>Identify risk</strong><span>Incomplete profile, low benchmark score, weak resume, no applications or no interview practice.</span></div><span class="pill hot">Alert</span></div>
+                    <div class="action"><span class="step-num">2</span><div><strong>Assign intervention</strong><span>Micro-course, assessment retake, coach session, resume review or job campaign.</span></div><span class="pill warn">Action</span></div>
+                    <div class="action"><span class="step-num">3</span><div><strong>Track follow-up</strong><span>Coach notes, student completion, readiness lift and next due action.</span></div><span class="pill">Ops</span></div>
+                    <div class="action"><span class="step-num">4</span><div><strong>Measure outcomes</strong><span>Shortlists, interview conversion, offer rate and cohort readiness lift.</span></div><span class="pill good">Impact</span></div>
+                  </div>
+                </div>
+
+                <div class="section">
+                  <div class="section-head">
+                    <div>
+                      <h2>Security & Privacy Layer</h2>
+                      <p>Career data should be useful without exposing sensitive student information by default.</p>
+                    </div>
+                  </div>
+                  <div class="action-list">
+                    <div class="action"><span class="step-num">C</span><div><strong>Consent controls</strong><span>Student chooses recruiter visibility: full profile, verified evidence only or hidden.</span></div><span class="pill good">Control</span></div>
+                    <div class="action"><span class="step-num">R</span><div><strong>Role-based access</strong><span>Students, coaches, placement team and employers see different data views.</span></div><span class="pill">RBAC</span></div>
+                    <div class="action"><span class="step-num">A</span><div><strong>Audit logs</strong><span>Track profile edits, report access, recruiter visibility changes and API syncs.</span></div><span class="pill">Audit</span></div>
+                    <div class="action"><span class="step-num">D</span><div><strong>Data retention</strong><span>Define retention for assessment reports, proctoring media, coach notes and alumni outcomes.</span></div><span class="pill warn">Policy</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="section">
+                <div class="section-head">
+                  <div>
+                    <h2>Team Dashboard Signals</h2>
+                    <p>These are the operational signals the admin console should expose.</p>
+                  </div>
+                </div>
+                <div class="kpi-row">
+                  <div class="kpi"><span>Profile complete</span><strong>86%</strong><div class="meter"><i style="width: 86%"></i></div><em>Student base</em></div>
+                  <div class="kpi"><span>Ready for interviews</span><strong>42%</strong><div class="meter warn"><i style="width: 42%"></i></div><em>Coach queue</em></div>
+                  <div class="kpi"><span>No applications</span><strong>31%</strong><div class="meter hot"><i style="width: 31%"></i></div><em>Nudge campaign</em></div>
+                  <div class="kpi"><span>Shortlist rate</span><strong>17%</strong><div class="meter"><i style="width: 17%"></i></div><em>Outcome metric</em></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-tab-panel" id="arch-roadmap">
+            <div class="grid">
+              <div class="layer-grid">
+              <div class="layer-card">
+                  <div class="benchmark-meta"><span class="pill good">Phase 1</span><span class="pill">MVP</span></div>
+                  <h3>Prove Adoption</h3>
+                <ul>
+                    <li>Profile intake and initial benchmark</li>
+                    <li>Career graph and LMS portfolio</li>
+                    <li>Readiness score and weak areas</li>
+                    <li>AI resume draft and admin dashboard</li>
+                </ul>
+              </div>
+              <div class="layer-card">
+                  <div class="benchmark-meta"><span class="pill warn">Phase 2</span><span class="pill">Scale</span></div>
+                  <h3>Workflow Scale</h3>
+                <ul>
+                    <li>Job feeds and application tracker</li>
+                    <li>AI + human coaching workflow</li>
+                  <li>Coach notes and intervention tracking</li>
+                    <li>Campaign nudges and role-wise prep paths</li>
+                </ul>
+              </div>
+              <div class="layer-card">
+                  <div class="benchmark-meta"><span class="pill">Phase 3</span><span class="pill">Advanced</span></div>
+                  <h3>Outcome Intelligence</h3>
+                <ul>
+                    <li>Predictive placement risk</li>
+                    <li>Employer portal and verified profiles</li>
+                    <li>Alumni feedback loop</li>
+                    <li>Automated role-wise prep paths</li>
+                </ul>
+              </div>
+            </div>
+
+              <div class="section">
+                <div class="section-head">
+                  <div>
+                    <h2>Success Metrics</h2>
+                    <p>The architecture should be measured by readiness lift and placement conversion, not just feature usage.</p>
+                  </div>
+                </div>
+                <div class="kpi-row">
+                  <div class="kpi"><span>Profile completion</span><strong>90%+</strong><div class="meter"><i style="width: 90%"></i></div><em>Adoption</em></div>
+                  <div class="kpi"><span>Benchmark lift</span><strong>+15 pts</strong><div class="meter"><i style="width: 75%"></i></div><em>Readiness</em></div>
+                  <div class="kpi"><span>Interview readiness</span><strong>70%</strong><div class="meter"><i style="width: 70%"></i></div><em>Conversion</em></div>
+                  <div class="kpi"><span>Offer rate</span><strong>Track</strong><div class="meter warn"><i style="width: 48%"></i></div><em>Outcome</em></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-tab-panel" id="arch-pricing">
+            <div class="grid">
+              <div class="section">
+                <div class="section-head">
+                  <div>
+                    <h2>Operating Model & Service Packaging</h2>
+                    <p>Based on the PPT: core career value stays universal, while paid services are used for coaching, practice, AI support and job-specific conversion workflows.</p>
+                  </div>
+                  <span class="pill good">From PPT model</span>
+                </div>
+                <div class="layer-grid">
+                  <div class="layer-card">
+                    <div class="benchmark-meta"><span class="pill good">Core module</span><span class="pill">Included for all students</span></div>
+                    <h3>Universal Career Layer</h3>
+                    <ul>
+                      <li>Career profile</li>
+                      <li>Portfolio</li>
+                      <li>Readiness diagnostics</li>
+                      <li>Basic / default resume</li>
+                    </ul>
+                  </div>
+                  <div class="layer-card">
+                    <div class="benchmark-meta"><span class="pill">Pro services</span><span class="pill">Paid students</span></div>
+                    <h3>Human Support Layer</h3>
+                    <ul>
+                      <li>1:1 coaching</li>
+                      <li>Human practice hubs</li>
+                      <li>Coach-led accountability</li>
+                      <li>High-touch preparation support</li>
+                    </ul>
+                  </div>
+                  <div class="layer-card">
+                    <div class="benchmark-meta"><span class="pill warn">Premium services</span><span class="pill">Paid students</span></div>
+                    <h3>Conversion Layer</h3>
+                    <ul>
+                      <li>Job-specific resume generation</li>
+                      <li>AI mock interview</li>
+                      <li>AI coaching</li>
+                      <li>Human mock interview</li>
+                      <li>Interview readiness coaching</li>
+                      <li>Job matching / recommendation</li>
+                      <li>Enterprise / recruiter access and verified profile sharing</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="section">
+                <div class="section-head">
+                  <div>
+                    <h2>Package Matrix</h2>
+                    <p>The PPT defines packaging by access level rather than fixed price. Actual student fee or bundle pricing can be decided after partner commercials are validated.</p>
+                  </div>
+                </div>
+                <table class="table">
+                  <thead><tr><th>Layer</th><th>Access</th><th>Included Features</th><th>Commercial Note</th></tr></thead>
+                  <tbody>
+                    <tr><td>Core module</td><td>All students</td><td>Career profile, portfolio, readiness diagnostics, basic/default resume</td><td>Included as baseline career value.</td></tr>
+                    <tr><td>Pro services</td><td>Paid students</td><td>1:1 coaching, human practice hubs</td><td>Priced based on human coaching capacity and service hours.</td></tr>
+                    <tr><td>Premium services</td><td>Paid students</td><td>AI mock interview, job matching, human mock interview, interview coaching, job-specific resume, AI coaching, enterprise/recruiter access</td><td>Priced based on AI usage, partner costs, recruiter workflow and human service depth.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="grid two">
+                <div class="section">
+                  <div class="section-head">
+                    <div>
+                      <h2>Cost Buckets</h2>
+                      <p>The business model should track product cost separately from partner and service delivery cost.</p>
+                    </div>
+                  </div>
+                  <div class="action-list">
+                    <div class="action"><span class="step-num">1</span><div><strong>Platform build cost</strong><span>Career graph, profile UI, portfolio, readiness engine, admin dashboard and analytics.</span></div><span class="pill good">Own</span></div>
+                    <div class="action"><span class="step-num">2</span><div><strong>Assessment vendor cost</strong><span>Per-test, per-student or annual assessment platform pricing.</span></div><span class="pill warn">Partner</span></div>
+                    <div class="action"><span class="step-num">3</span><div><strong>AI usage cost</strong><span>Resume generation, interview feedback, writing feedback and coaching summaries.</span></div><span class="pill">Variable</span></div>
+                    <div class="action"><span class="step-num">4</span><div><strong>Human service cost</strong><span>Coach sessions, resume reviews, mock interviews and placement operations effort.</span></div><span class="pill hot">Margin</span></div>
+                  </div>
+                </div>
+
+                <div class="section">
+                  <div class="section-head">
+                    <div>
+                      <h2>Pricing Rules</h2>
+                      <p>These rules follow the PPT packaging principle: universal core value, paid high-touch services, and validated partner economics.</p>
+                    </div>
+                  </div>
+                  <div class="action-list">
+                    <div class="action"><span class="step-num">A</span><div><strong>Keep core universal</strong><span>Career profile, portfolio, readiness diagnostics and default resume stay available to all students.</span></div><span class="pill good">Core</span></div>
+                    <div class="action"><span class="step-num">B</span><div><strong>Put human time behind paid access</strong><span>1:1 coaching, human practice hubs and human mock interviews should be paid or bundled.</span></div><span class="pill warn">Pro</span></div>
+                    <div class="action"><span class="step-num">C</span><div><strong>Use premium for conversion workflows</strong><span>AI mock interview, AI coaching, job matching and job-specific resumes sit in premium access.</span></div><span class="pill">Premium</span></div>
+                    <div class="action"><span class="step-num">D</span><div><strong>Validate vendor commercials</strong><span>Assessment, coaching and job-feed pricing should be confirmed before final student pricing.</span></div><span class="pill hot">Check</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const panels = document.querySelectorAll(".panel");
+    const navButtons = document.querySelectorAll("[data-panel]");
+    const pageTitle = document.getElementById("page-title");
+    const pageSubtitle = document.getElementById("page-subtitle");
+    const toast = document.getElementById("toast");
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.clearTimeout(showToast.timer);
+      showToast.timer = window.setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function openPanel(id) {
+      const panel = document.getElementById(id);
+      if (!panel) return;
+      panels.forEach((item) => item.classList.toggle("active", item.id === id));
+      navButtons.forEach((button) => button.classList.toggle("active", button.dataset.panel === id));
+      pageTitle.textContent = panel.dataset.title || "Career OS";
+      pageSubtitle.textContent = panel.dataset.subtitle || "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    navButtons.forEach((button) => {
+      button.addEventListener("click", () => openPanel(button.dataset.panel));
+    });
+
+    document.querySelectorAll("[data-panel-link]").forEach((button) => {
+      button.addEventListener("click", () => openPanel(button.dataset.panelLink));
+    });
+
+    function switchProfileTab(id) {
+      document.querySelectorAll("[data-profile-tab]").forEach((button) => {
+        button.classList.toggle("active", button.dataset.profileTab === id);
+      });
+      document.querySelectorAll(".profile-tab-panel").forEach((panel) => {
+        panel.classList.toggle("active", panel.id === id);
+      });
+    }
+
+    document.querySelectorAll("[data-profile-tab]").forEach((button) => {
+      button.addEventListener("click", () => switchProfileTab(button.dataset.profileTab));
+    });
+
+    function switchArchitectureTab(id) {
+      document.querySelectorAll("[data-architecture-tab]").forEach((button) => {
+        button.classList.toggle("active", button.dataset.architectureTab === id);
+      });
+      document.querySelectorAll("#architecture .profile-tab-panel").forEach((panel) => {
+        panel.classList.toggle("active", panel.id === id);
+      });
+    }
+
+    document.querySelectorAll("[data-architecture-tab]").forEach((button) => {
+      button.addEventListener("click", () => switchArchitectureTab(button.dataset.architectureTab));
+    });
+
+    document.querySelectorAll("[data-action]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const messages = {
+          "share-profile": "Recruiter profile link prepared with verified evidence only.",
+          "save-profile": "Career profile saved. Matching and readiness signals updated.",
+          "start-intake-assessment": "Initial benchmark started. Results will create the student's first readiness profile and prep plan.",
+          "upload-proof": "Upload workflow opened for external certificates, work samples and internships.",
+          "refresh-score": "Readiness recalculated from LMS, assessment, resume and interview data.",
+          "start-assessment": "Assessment launched. Result will update readiness, weak areas and coach agenda.",
+          "view-feedback": "Feedback view opened with rubric, strengths and improvement tasks.",
+          "start-mock": "AI mock interview started for Business Analyst role.",
+          "generate-resume": "Job-specific resume generated with evidence-backed analyst bullets.",
+          "send-coach": "Resume sent to coach with ATS gaps and suggested review notes."
+        };
+        showToast(messages[button.dataset.action] || "Action completed.");
+      });
+    });
+
+    const benchmarkForm = document.getElementById("intake-assessment");
+    const benchmarkResult = document.getElementById("benchmark-result");
+    const assessmentModal = document.getElementById("assessment-modal");
+    const startBenchmark = document.querySelector('[data-action="start-intake-assessment"]');
+    const closeAssessment = document.getElementById("close-assessment");
+    const assessmentSections = benchmarkForm ? Array.from(benchmarkForm.querySelectorAll("[data-step]")) : [];
+    const stepButtons = benchmarkForm ? Array.from(benchmarkForm.querySelectorAll("[data-assessment-step]")) : [];
+    const prevBenchmark = document.getElementById("prev-benchmark");
+    const nextBenchmark = document.getElementById("next-benchmark");
+    const submitBenchmark = document.getElementById("submit-benchmark");
+    const sectionProgress = document.getElementById("section-progress");
+    let activeAssessmentStep = 0;
+    const weights = {
+      academic: 0.25,
+      aptitude: 0.15,
+      writing: 0.20,
+      behavioral: 0.20,
+      communication: 0.20
+    };
+    const categoryLabels = {
+      academic: "Academic / Technical",
+      aptitude: "Aptitude",
+      writing: "Writing",
+      behavioral: "Behavioral",
+      communication: "Communication"
+    };
+
+    function benchmarkLevel(score) {
+      if (score < 40) return { level: "Foundation", type: "Needs foundation support", risk: "High placement risk" };
+      if (score < 55) return { level: "Emerging", type: "Emerging but unclear", risk: "High placement risk" };
+      if (score < 70) return { level: "Developing", type: "Employable with focused prep", risk: "Medium placement risk" };
+      if (score < 85) return { level: "Ready", type: "Application ready with polish", risk: "Low placement risk" };
+      return { level: "Advanced", type: "Priority opportunity candidate", risk: "Low placement risk" };
+    }
+
+    function meterClass(score) {
+      if (score < 55) return "meter hot";
+      if (score < 70) return "meter warn";
+      return "meter";
+    }
+
+    function resultAction(number, title, copy, pill, tone = "") {
+      return `<div class="action"><span class="step-num">${number}</span><div><strong>${title}</strong><span>${copy}</span></div><span class="pill ${tone}">${pill}</span></div>`;
+    }
+
+    function buildRecommendations(scores, overall) {
+      const actions = [];
+      const addAction = (title, copy, pill, tone = "") => actions.push({ title, copy, pill, tone });
+      if (scores.communication < 55) {
+        addAction("Communication practice recommended", "Practice self-introduction, role explanation and evidence-backed interview answers.", "High", "hot");
+      }
+      if (scores.aptitude < 60) {
+        addAction("Aptitude practice path", "Start timed quant, reasoning and data interpretation practice before placement tests.", "Practice", "warn");
+      }
+      if (scores.writing < 60) {
+        addAction("Writing improvement plan", "Practice recruiter emails, project summaries and concise professional responses.", "Writing", "warn");
+      }
+      if (scores.academic < 65) {
+        addAction("Academic bridge plan", "Revise weak program concepts and complete one applied business case.", "Bridge", "warn");
+      }
+      if (scores.behavioral < 65) {
+        addAction("Workplace skills coaching", "Practice feedback handling, deadline communication and conflict scenarios.", "Coach", "warn");
+      }
+      if (actions.length < 3) {
+        addAction("Resume and portfolio polish", "Convert strong answers into evidence-backed resume bullets and portfolio proof.", "Evidence", "good");
+      }
+      addAction("Baseline saved", `This ${overall}% benchmark becomes the student's starting point for readiness improvement.`, "Saved", "good");
+      return actions.map((action, index) => resultAction(index + 1, action.title, action.copy, action.pill, action.tone)).join("");
+    }
+
+    function sectionAnswered(section) {
+      const groups = Array.from(new Set(Array.from(section.querySelectorAll("input[type='radio']")).map((input) => input.name)));
+      const radiosAnswered = groups.every((name) => section.querySelector(`input[name="${name}"]:checked`));
+      const textAnswered = Array.from(section.querySelectorAll("textarea[required]")).every((field) => field.value.trim().length >= 20);
+      return radiosAnswered && textAnswered;
+    }
+
+    function scoreTextResponse(value, rubric) {
+      const text = value.trim().toLowerCase();
+      const words = text.split(/\s+/).filter(Boolean).length;
+      let score = 0;
+      if (words >= 20) score += 1;
+      if (words >= 35) score += 1;
+      if (/[.,]/.test(text)) score += 0.5;
+      if (rubric === "writing") {
+        if (/(dear|thank|regards|sincerely|opportunity|update|project|dashboard|business|management|revenue|insight)/.test(text)) score += 1.5;
+      } else {
+        if (/(hello|name|mba|analyst|business|project|dashboard|skills|recommendation|sql|communication|decision)/.test(text)) score += 1.5;
+      }
+      return Math.min(4, Math.round(score * 2) / 2);
+    }
+
+    function validateSection(index) {
+      const section = assessmentSections[index];
+      if (!sectionAnswered(section)) {
+        showToast("Please answer all questions in this section before moving ahead.");
+        return false;
+      }
+      return true;
+    }
+
+    function updateAssessmentStepper(index) {
+      activeAssessmentStep = index;
+      assessmentSections.forEach((section, sectionIndex) => {
+        section.hidden = sectionIndex !== index;
+      });
+      stepButtons.forEach((button, buttonIndex) => {
+        button.classList.toggle("active", buttonIndex === index);
+        button.classList.toggle("complete", assessmentSections[buttonIndex] && sectionAnswered(assessmentSections[buttonIndex]));
+      });
+      if (sectionProgress) sectionProgress.textContent = `Section ${index + 1} of ${assessmentSections.length}`;
+      if (prevBenchmark) prevBenchmark.hidden = index === 0;
+      if (nextBenchmark) nextBenchmark.hidden = index === assessmentSections.length - 1;
+      if (submitBenchmark) submitBenchmark.hidden = index !== assessmentSections.length - 1;
+    }
+
+    function openAssessmentModal() {
+      if (!assessmentModal) return;
+      assessmentModal.hidden = false;
+      document.body.style.overflow = "hidden";
+      updateAssessmentStepper(activeAssessmentStep);
+    }
+
+    function closeAssessmentModal() {
+      if (!assessmentModal) return;
+      assessmentModal.hidden = true;
+      document.body.style.overflow = "";
+    }
+
+    if (startBenchmark && benchmarkForm) {
+      startBenchmark.addEventListener("click", () => {
+        openAssessmentModal();
+      });
+    }
+
+    if (benchmarkForm) {
+      if (closeAssessment) {
+        closeAssessment.addEventListener("click", closeAssessmentModal);
+      }
+
+      if (assessmentModal) {
+        assessmentModal.addEventListener("click", (event) => {
+          if (event.target === assessmentModal) closeAssessmentModal();
+        });
+      }
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && assessmentModal && !assessmentModal.hidden) closeAssessmentModal();
+      });
+
+      benchmarkForm.addEventListener("reset", () => {
+        if (benchmarkResult) benchmarkResult.hidden = true;
+        window.setTimeout(() => updateAssessmentStepper(0), 0);
+      });
+
+      stepButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const targetStep = Number(button.dataset.assessmentStep);
+          if (targetStep > activeAssessmentStep && !validateSection(activeAssessmentStep)) return;
+          updateAssessmentStepper(targetStep);
+        });
+      });
+
+      assessmentSections.forEach((section, index) => {
+        section.addEventListener("change", () => {
+          stepButtons[index].classList.toggle("complete", sectionAnswered(section));
+        });
+      });
+
+      if (prevBenchmark) {
+        prevBenchmark.addEventListener("click", () => {
+          updateAssessmentStepper(Math.max(0, activeAssessmentStep - 1));
+        });
+      }
+
+      if (nextBenchmark) {
+        nextBenchmark.addEventListener("click", () => {
+          if (!validateSection(activeAssessmentStep)) return;
+          updateAssessmentStepper(Math.min(assessmentSections.length - 1, activeAssessmentStep + 1));
+        });
+      }
+
+      benchmarkForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const incompleteStep = assessmentSections.findIndex((section) => !sectionAnswered(section));
+        if (incompleteStep !== -1) {
+          updateAssessmentStepper(incompleteStep);
+          showToast("Please complete every assessment section before submitting.");
+          return;
+        }
+
+        const totals = {
+          academic: { score: 0, max: 0 },
+          aptitude: { score: 0, max: 0 },
+          writing: { score: 0, max: 0 },
+          behavioral: { score: 0, max: 0 },
+          communication: { score: 0, max: 0 }
+        };
+
+        benchmarkForm.querySelectorAll(".benchmark-question").forEach((question) => {
+          const category = question.dataset.category;
+          const selected = question.querySelector("input[type='radio']:checked");
+          const textField = question.querySelector("textarea");
+          const score = selected ? Number(selected.value) : scoreTextResponse(textField.value, question.dataset.textScore);
+          totals[category].score += score;
+          totals[category].max += 4;
+        });
+
+        const scores = Object.fromEntries(Object.entries(totals).map(([category, data]) => {
+          return [category, Math.round((data.score / data.max) * 100)];
+        }));
+        const overall = Math.round(Object.entries(scores).reduce((sum, [category, score]) => sum + score * weights[category], 0));
+        const benchmark = benchmarkLevel(overall);
+        const roleFit = Math.round((scores.academic * 0.30) + (scores.aptitude * 0.20) + (scores.writing * 0.15) + (scores.behavioral * 0.15) + (scores.communication * 0.20));
+
+        document.getElementById("overall-score").textContent = overall;
+        document.getElementById("result-ring").style.setProperty("--score", overall);
+        document.getElementById("result-level").textContent = `${benchmark.level} - ${overall}%`;
+        document.getElementById("result-summary").textContent = `Weighted report: Academic ${scores.academic}%, aptitude ${scores.aptitude}%, writing ${scores.writing}%, behavioral ${scores.behavioral}% and communication ${scores.communication}%. The student can now see exactly where preparation should begin.`;
+        document.getElementById("student-type").textContent = benchmark.type;
+        document.getElementById("placement-risk").textContent = benchmark.risk;
+        document.getElementById("role-fit").textContent = `Business Analyst fit: ${roleFit}%`;
+
+        ["academic", "aptitude", "writing", "behavioral", "communication"].forEach((category) => {
+          document.getElementById(`${category}-score`).textContent = `${scores[category]}%`;
+          const meter = document.getElementById(`${category}-meter`);
+          meter.style.width = `${scores[category]}%`;
+          meter.parentElement.className = meterClass(scores[category]);
+        });
+
+        document.getElementById("report-score-table").innerHTML = Object.entries(scores).map(([category, score]) => {
+          return `<tr><td>${categoryLabels[category]}</td><td>${Math.round(weights[category] * 100)}%</td><td>${score}/100</td><td><span class="pill ${score < 55 ? "hot" : score < 70 ? "warn" : "good"}">${benchmarkLevel(score).level}</span></td></tr>`;
+        }).join("");
+        document.getElementById("result-actions").innerHTML = buildRecommendations(scores, overall);
+        benchmarkResult.hidden = false;
+        closeAssessmentModal();
+        switchProfileTab("profile-analysis");
+        benchmarkResult.scrollIntoView({ behavior: "smooth", block: "start" });
+        showToast(`Benchmark submitted. Overall readiness: ${overall}%.`);
+      });
+
+      updateAssessmentStepper(0);
+    }
+
+    document.querySelectorAll(".tabbar button").forEach((button) => {
+      button.addEventListener("click", () => {
+        const filter = button.dataset.filter;
+        document.querySelectorAll(".tabbar button").forEach((item) => item.classList.toggle("active", item === button));
+        document.querySelectorAll(".assessment").forEach((card) => {
+          const state = card.dataset.state;
+          card.style.display = filter === "all" || state === filter || state === "all" ? "grid" : "none";
+        });
+      });
+    });
+
+    document.querySelectorAll(".slot-row button").forEach((button) => {
+      button.addEventListener("click", () => {
+        button.closest(".slot-row").querySelectorAll("button").forEach((item) => item.classList.remove("selected"));
+        button.classList.add("selected");
+        showToast(`Coaching slot selected: ${button.textContent}`);
+      });
+    });
+  </script>
+</body>
+</html>
